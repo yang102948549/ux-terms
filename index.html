@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI UX 용어 사전</title>
+<meta name="claude:search" content="UI UX 디자인 용어 115개를 움직이는 예시로 보여 주는 사전. 적용 전과 후를 나란히 비교하고, 생김새로 검색하며, 용어가 들어간 AI 프롬프트를 복사한다. 흰 타일만 놓인 간결한 애플 스타일 화면.">
+<style>
+/* 원칙: 간결. 목록은 움직임과 이름만, 설명은 눌렀을 때. 8pt 간격, 강조색 하나 */
+:root{--bg:#f5f5f7;--card:#fff;--stage:#f2f2f4;--surf:#fff;--ink:#1d1d1f;--sub:#6e6e73;--line:#e3e3e8;--fill:#d9d9de;--accent:#0071e3;--red:#e0352b;--green:#248a3d;--glass:rgba(245,245,247,.84);--ease:cubic-bezier(.2,0,0,1);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#161618;--stage:#222225;--surf:#2c2c2f;--ink:#f5f5f7;--sub:#a1a1a6;--line:#38383c;--fill:#4a4a50;--accent:#2997ff;--red:#ff6961;--green:#30d158;--glass:rgba(0,0,0,.8);color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 32px}
+nav{position:sticky;top:0;height:100dvh;overflow-y:auto;padding:40px 0 24px;scrollbar-width:none}
+h1{font-size:22px;letter-spacing:-.02em;line-height:1.2;margin-bottom:16px}
+#q{width:100%;height:40px;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 14px;margin-bottom:16px}
+.cat>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;font-weight:600;text-align:left}
+.cat small{font-weight:400;font-size:13px;color:var(--sub)}
+.cat.cur>button{background:var(--ink);color:var(--bg)}
+.cat.cur small{color:inherit;opacity:.7}
+.subs{display:none;padding:4px 0 8px}
+.cur .subs{display:block}
+.subs button{display:block;width:100%;text-align:left;padding:5px 12px 5px 24px;font-size:14px;color:var(--sub)}
+.subs button:hover{color:var(--ink)}
+header{padding:36px 0 0}
+h2{font-size:34px;letter-spacing:-.025em;line-height:1.2}
+header p{color:var(--sub);font-size:17px;margin-top:4px}
+.sub{padding-top:32px;scroll-margin-top:0}
+.sub h3{font-size:19px;letter-spacing:-.01em;margin-bottom:12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(204px,1fr))}
+.tile{background:var(--card);border-radius:18px;overflow:hidden;text-align:left;display:block;transition:transform .2s var(--ease)}
+.grid .scr{zoom:.92}
+.tile:active{transform:scale(.98)}
+.stage{height:172px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;font-size:11px;line-height:1.35;background:var(--stage);text-align:left}
+.name{padding:12px 14px 14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:600;font-size:16px;line-height:1.3}
+.name small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+[hidden]{display:none!important}
+#empty{text-align:center;color:var(--sub);padding:80px 0}
+main{padding-bottom:96px;min-height:100dvh}
+dialog{margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:24px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+dialog[open]{animation:open .25s var(--ease)}
+@keyframes open{from{opacity:0;transform:scale(.96)}}
+dialog .stage{height:260px}
+dialog .scr{zoom:1.5}
+dialog.wide{width:min(660px,calc(100vw - 32px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--stage);padding:52px 16px 0}
+.pair .stage{height:auto;padding:4px}
+dialog .pair .scr{zoom:1.45}
+figcaption{text-align:center;padding:10px 8px 20px;font-size:14px;color:var(--sub)}
+figcaption b{display:block;color:var(--ink)}
+.info{padding:24px}
+.info h3{font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.info h3 small{font-size:15px;font-weight:400;color:var(--sub);letter-spacing:0}
+.info .desc{margin:8px 0 20px}
+.info .p{font-size:17px;line-height:1.5}
+mark{background:none;color:var(--accent);font-weight:600}
+#copy{margin-top:20px;background:var(--accent);color:#fff;border-radius:99px;padding:10px 22px;font-weight:600}
+@media(prefers-color-scheme:dark){#copy{margin-top:20px;background:#0071e3}}
+#close{position:absolute;right:14px;top:14px;z-index:2;width:32px;height:32px;border-radius:50%;background:var(--card);color:var(--sub)}
+@media(max-width:860px){.app{display:block;padding:0 16px}
+nav{height:auto;overflow:visible;z-index:20;margin:0 -16px;padding:14px 16px 8px;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+h1{margin-bottom:10px}#q{margin-bottom:8px}
+#cats{display:flex;overflow-x:auto;scrollbar-width:none;position:relative;margin:0 -16px;padding:0 16px}
+.cat{flex:none}.cat>button{padding:9px 13px;border-radius:99px;font-size:14px}.cat small,.cur .subs{display:none}
+header{padding-top:20px}h2{font-size:28px}.sub{padding-top:24px;scroll-margin-top:160px}}
+#motion{display:none;color:var(--accent);padding-bottom:16px}
+@media(prefers-reduced-motion:reduce){#motion{display:block}dialog[open]{animation:none}}
+
+/* ── 데모 부품 ── */
+.scr{width:200px;height:144px;background:var(--surf);border-radius:14px;position:relative;overflow:hidden;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.a{position:absolute}
+.l{display:block;height:6px;border-radius:3px;background:var(--fill);margin:6px 0}
+.box{background:var(--stage);border-radius:8px}
+.btn{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border-radius:8px;height:26px;padding:0 12px;font-weight:600;white-space:nowrap}
+.gray{background:var(--fill);color:var(--sub)}
+.pill{border-radius:99px;border:1px solid var(--line);padding:3px 10px;white-space:nowrap;background:var(--surf)}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--fill);flex:none}
+.row{display:flex;align-items:center;gap:8px}
+.in{border:1px solid var(--line);border-radius:8px;height:24px;padding:0 8px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;background:var(--surf)}
+.hl{outline:2px solid var(--accent);outline-offset:1px}
+.me,.you{width:max-content;max-width:130px;border-radius:12px;padding:3px 9px;background:var(--stage);margin-bottom:3px}
+.me{background:var(--fill);margin-left:auto}
+.cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:var(--sub)}
+.tip{background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.sp{width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2}
+
+/* 전→후 장면 */
+.m{position:absolute;display:block;font-style:normal;transition:all .7s var(--ease)}
+.lab{flex:none;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:600;background:#0071e3;color:#fff;margin-top:2px}
+.lab.b{background:var(--fill);color:var(--ink)}
+.shim{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent 40%,var(--surf) 50%,transparent 60%) 0/200px;opacity:.7;animation:shim 1.6s linear infinite}
+
+/* ── 모션: 화면에 보이는 카드만 재생 ── */
+.stage *{animation-play-state:paused!important}
+.on .stage *{animation-play-state:running!important}
+.an{animation:var(--n) var(--t,3.2s) var(--ease) infinite both;animation-delay:var(--w,0s)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes show{0%,20%{opacity:0;transform:translateY(8px)}32%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes hide{0%,45%{opacity:1}55%,92%{opacity:0}100%{opacity:1}}
+@keyframes pop{0%,25%{transform:scale(0)}40%{transform:scale(1.15)}48%,88%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes press{0%,35%,55%,100%{transform:scale(1)}45%{transform:scale(.92)}}
+@keyframes slide{0%,20%{transform:none}50%,75%{transform:translateX(var(--x,-60px))}100%{transform:none}}
+@keyframes up{0%,20%{transform:none}50%,75%{transform:translateY(var(--y,-40px))}100%{transform:none}}
+@keyframes grow{0%,8%{width:0}75%,100%{width:100%}}
+@keyframes shim{0%{background-position:200px 0}100%{background-position:-200px 0}}
+@keyframes type{0%,8%{width:0}45%,92%{width:var(--to,80px)}100%{width:0}}
+@keyframes mid{0%,30%{opacity:0;transform:scale(.8)}42%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes draw{0%,8%{stroke-dashoffset:400}60%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:400}}
+@keyframes radius{0%,20%{border-radius:0}50%,80%{border-radius:14px}100%{border-radius:0}}
+@keyframes tidy{0%,25%{transform:translateX(var(--x))}50%,85%{transform:none}100%{transform:translateX(var(--x))}}
+@keyframes big{0%,25%{font-size:11px}50%,85%{font-size:19px}100%{font-size:11px}}
+@keyframes wide{0%,25%{flex:1}50%,85%{flex:3}100%{flex:1}}
+@keyframes contrast{0%,25%{opacity:.18}50%,88%{opacity:1}100%{opacity:.18}}
+@keyframes calm{0%,25%{background:#f5a623;color:#1d1d1f}50%,88%{background:var(--stage);color:var(--ink)}100%{background:#f5a623;color:#1d1d1f}}
+@keyframes flat{0%,25%{border-color:var(--sub);box-shadow:0 3px 6px rgba(0,0,0,.25)}50%,85%{border-color:transparent;box-shadow:none}}
+@keyframes accent{0%,25%{background:var(--red);color:#fff}50%,85%{background:var(--fill);color:var(--ink)}}
+@keyframes unfold{0%,20%{height:0}40%,85%{height:40px}100%{height:0}}
+@media(prefers-reduced-motion:reduce){
+  body:not(.motion) .stage *{animation-delay:-1.9s!important;animation-play-state:paused!important}
+}
+@media(max-width:560px){.pair{grid-template-columns:1fr;padding-top:28px}dialog .pair .scr{zoom:1.15}figcaption{padding:8px 8px 14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.grid .scr{zoom:.72}.name .lab{display:inline-block;margin-top:6px}.grid .stage{height:128px}.name{padding:10px 12px 12px;font-size:15px;display:block}.name }
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="분류">
+  <h1>UI UX 용어 사전</h1>
+  <input id="q" type="search" placeholder="생김새로 찾기" aria-label="용어나 생김새로 찾기">
+  <div id="cats"></div>
+  <button id="motion">애니메이션 재생</button>
+</nav>
+<main id="main"></main>
+</div>
+<dialog id="d" aria-labelledby="t"></dialog>
+<script>
+const an=(n,extra='')=>`class="an" style="--n:${n};${extra}"`;
+const scr=h=>`<div class="scr">${h}</div>`;
+const lines=(...w)=>w.map(x=>`<i class="l" style="width:${x}%"></i>`).join('');
+const icons=(y='bottom:8px')=>`<div class="a row" style="left:14px;right:14px;${y};justify-content:space-between">${'<i class="dot" style="width:18px;height:18px"></i>'.repeat(5)}</div>`;
+const spark=(d,extra='')=>`<path d="${d}" stroke-dasharray="400" ${an('draw',extra)}/>`;
+const tab=inner=>scr(`${lines(60,85,40)}<div class="a box" style="left:8px;right:8px;bottom:8px;height:36px"></div>${inner}`);
+const tabdots=(sel=1,cls='')=>Array.from({length:5},(_,i)=>`<i class="a dot ${i==sel?cls:''}" style="width:18px;height:18px;left:${17+i*37}px;bottom:17px"></i>`).join('');
+
+/* ── 두 상태를 오가는 장면 ──
+   M(고정 스타일, 전, 후, 내용): 같은 요소가 전→후로 변한다. S 고정, B 전에만, A 후에만, R 주변(흐려짐), C 주인공(강조) */
+const M=(s,b='',a='',h='')=>`<i class="m" data-s="${s}" data-b="${b}" data-a="${a}" style="${s};${a}">${h}</i>`;
+const S=(s,h)=>M(s,'','',h),B=(s,h)=>M(s,'opacity:1','opacity:0',h),A=(s,h)=>M(s,'opacity:0','opacity:1',h);
+const R=(s,h)=>M(s,'opacity:1','opacity:.22',h),C=(s,h)=>M(s,'','box-shadow:0 0 0 3px var(--accent)',h);
+const P=(x,y,w,h,r=0)=>`left:${x}px;top:${y}px;${w!=null?`width:${w}px;`:''}${h!=null?`height:${h}px;`:''}${r?`border-radius:${r}px;`:''}`;
+const F='background:var(--fill);',BL='background:var(--accent);color:#fff;',ST='background:var(--stage);',SU='background:var(--surf);',BD='border:1px solid var(--line);';
+const ce=h=>`text-align:center;line-height:${h}px;font-weight:600;`;
+const Z=(h,bg='')=>`<div class="scr" style="padding:0;${bg}">${h}</div>`;
+const rows=(ys,f=S,x=12,ws=[150,110,130,90])=>ys.map((y,i)=>f(P(x,y,ws[i%4],7,4)+F)).join('');
+const PIC=['#f4c17a','#8fbf8f','#8db7de','#e39a8b','#b7a3d6','#e8d38a'];
+const HILL='clip-path:polygon(0 100%,28% 30%,45% 62%,68% 8%,100% 100%);';
+const heart=(f)=>`<svg width='30' height='30' viewBox='0 0 24 24' style='fill:${f}'><path d='M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z'/></svg>`;
+const line=(d,c='var(--accent)',w=200,h=100)=>`<svg width='${w}' height='${h}' style='color:${c}'><path d='${d}'/></svg>`;
+const tabs=(f=S,c='var(--fill)')=>[0,1,2,3].map(i=>f(P(25+i*42,109,22,22,7)+`background:${c}`)).join('');
+
+/* [분류, 이름, 영문, 뜻, AI 프롬프트, 장면, 검색어, 전 설명, 후 설명, 라벨(선택)] */
+const BASE=[
+/* 버튼·선택 */
+['버튼·선택','칩','Chip','눌러서 고르는 알약 모양의 작은 버튼','맛집 목록 위에 음식 종류를 칩으로 놓고, 고른 칩만 색을 채워 줘',Z(['한식','분식','카페'].map((t,i)=>M(P(12+i*58,14,50,26,13)+BD+ce(24),i==0?BL:SU,i==1?BL:SU,t)).join('')+[['비빔밥집','떡볶이집'],['국밥집','김밥집']].map((n,i)=>S(P(12,56+i*40,176,32,8)+ST)+S(P(20,62+i*40,20,20,5)+`background:${PIC[i]}`)+B(P(50,65+i*40),n[0])+A(P(50,65+i*40),n[1])).join('')),'알약 태그 필터 알약처럼 생긴 거'],
+['버튼·선택','FAB','Floating Action Button','내용 위에 떠 있는 가장 중요한 버튼','메모 목록 오른쪽 아래에 새 메모를 쓰는 FAB를 띄워 줘',Z([0,1,2,3].map(i=>R(P(12+(i%2)*90,12+Math.floor(i/2)*62,84,54,8)+`background:${PIC[i]}55`,`<b style='padding:6px;display:block'>${['장보기','회의','여행','생각'][i]}</b>`)).join('')+M(P(150,94,38,38,19)+BL+ce(36)+'font-size:22px','transform:scale(1)','transform:scale(1.2)','+')),'동그란 플러스 플로팅 떠 있는 버튼'],
+/* 입력·가입 */
+['입력·가입','서치 바','Search Bar','찾을 말을 적는 칸','화면 맨 위에 서치 바를 두고, 안에 “동네, 메뉴로 검색”이라고 적어 줘',Z(C(P(12,12,176,30,15)+SU+BD,`<span style='padding:7px 12px;display:block'>⌕ &nbsp;떡볶이</span>`)+[0,1].map(i=>R(P(12,54+i*42,36,34,8)+`background:${PIC[i]}`)+R(P(58,60+i*42,100,7,4)+F)+R(P(58,74+i*42,64,7,4)+F)).join('')),'검색창 search input 돋보기'],
+['입력·가입','게스트 모드','Guest Mode','가입하지 않아도 먼저 써 볼 수 있게 함','레시피 앱을 열면 로그인 화면 대신 게스트 모드로 레시피부터 보여 줘',Z(B(P(0,0,200,144)+SU,`<b style='display:block;text-align:center;padding-top:22px'>로그인이 필요해요</b>`)+B(P(40,48,120,24,6)+BD+SU)+B(P(40,80,120,26,7)+BL+ce(26),'로그인')+[0,1].map(i=>A(P(12+i*90,14,84,74,10)+`background:${PIC[i]}`)+A(P(14+i*90,93),['김치찌개','비빔국수'][i])).join('')+A(P(12,116,176,20,6)+ST+ce(20)+'font-weight:400','가입은 저장할 때 해도 돼요')),'비회원 둘러보기 가입부터 시키지 마','열자마자 로그인 벽','내용부터 보고 나중에 가입'],
+['입력·가입','간편 로그인 최소화','Fewer Login Options','로그인 방법을 자주 쓰는 몇 개로 줄임','간편 로그인 최소화로 많이 쓰는 세 가지만 크게 보여 줘',Z([0,1,2].map(i=>M('left:30px;width:140px;border-radius:7px;'+['background:#fee500;color:#1d1d1f;','background:#fff;color:#1d1d1f;border:1px solid #ddd;','background:#1d1d1f;color:#fff;border:1px solid #555;'][i]+'text-align:center;font-weight:600;',`top:${8+i*19}px;height:15px;line-height:14px;font-size:8px`,`top:${18+i*38}px;height:30px;line-height:29px;font-size:11px`,['카카오','구글','애플'][i])).join('')+[3,4,5,6].map(i=>B(P(30,8+i*19,140,15,5)+F+'text-align:center;font-size:8px;line-height:15px',['네이버','페이스북','X','라인'][i-3])).join('')),'소셜 로그인 버튼이 너무 많아','일곱 개 중에 고르느라 멈칫','세 개라 바로 누름'],
+['입력·가입','본인인증 지연','Deferred Verification','인증을 꼭 필요한 순간까지 미룸','본인인증 지연을 적용해 공연을 고를 때는 두고, 예매 직전에만 인증을 받아 줘',Z(S(P(30,20,2,104)+F)+[['본인인증',14,94],['공연 구경',54,14],['예매',94,54]].map((x,i)=>M('left:20px;width:160px;height:34px;border-radius:9px;line-height:34px;padding-left:34px;font-weight:600;'+(i?ST:BL),`top:${x[1]}px`,`top:${x[2]}px`,x[0])).join('')),'휴대폰 인증 처음부터 인증하지 마','구경도 하기 전에 인증','예매를 마음먹은 뒤에 인증'],
+['입력·가입','비밀번호 규칙 미리 보기','Password Rules','지켜야 할 조건을 쓰기 전에 알려 줌','비밀번호 규칙 미리 보기를 넣어, 조건을 채울 때마다 초록 체크로 바꿔 줘',Z(S(P(16,14),'<b>새 비밀번호</b>')+M(P(16,34,168,28,8)+SU,'border:1.5px solid var(--red)','border:1.5px solid var(--accent)',`<span style='padding:5px 10px;display:block'>••••••••</span>`)+B(P(16,70)+'color:var(--red)','사용할 수 없는 비밀번호입니다')+['✓ 8자 이상','✓ 숫자 넣기','○ 특수문자 넣기'].map((t,i)=>A(P(16,70+i*21)+(i<2?'color:var(--green)':'color:var(--sub)'),t)).join('')),'비밀번호 조건','왜 안 되는지 알 수 없음','남은 조건이 보임'],
+['입력·가입','인라인 에러','Inline Error','틀린 칸 바로 밑에 이유를 적음','폼 맨 위에 모아 알리지 말고, 인라인 에러로 틀린 칸 밑에 고칠 방법을 적어 줘',Z(B(P(12,8,176,22,6)+'background:var(--red);color:#fff;'+ce(22),'입력값을 확인하세요')+['이름','전화번호','주소'].map((t,i)=>M('left:12px;width:176px;height:24px;border-radius:7px;padding:3px 9px;'+SU,`top:${38+i*32}px;border:1px solid var(--line)`,`top:${[12,44,92][i]}px;border:${i==1?'1.5px solid var(--red)':'1px solid var(--line)'}`,['김하늘','010-12','서울시'][i])).join('')+A(P(14,71)+'color:var(--red)','숫자 11자리로 적어 주세요')),'필드 오류 어디가 틀렸는지 모르겠어','어느 칸이 틀렸는지 찾아야 함','틀린 칸과 고칠 방법이 붙어 있음'],
+['입력·가입','검사 시점','On-blur Validation','다 쓰고 다음 칸으로 넘어갈 때 검사함','이메일 검사 시점은 입력 중이 아니라 다음 칸으로 넘어갈 때로 해 줘',Z(S(P(16,24),'<b>이메일</b>')+M(P(16,44,168,30,8)+SU,'border:1.5px solid var(--red)','border:1.5px solid var(--accent)',`<span style='padding:6px 10px;display:block'>ha|</span>`)+B(P(16,82)+'color:var(--red)','✕ 이메일 형식이 아닙니다!')+A(P(16,82)+'color:var(--sub)','다 쓸 때까지 기다려요')),'blur 유효성 쓰는 중에 자꾸 빨개져','두 글자 쳤는데 벌써 빨간 오류','쓰는 동안은 조용히'],
+['입력·가입','쉬운 비밀번호 재설정','Easy Reset','비밀번호를 잊어도 한 단계로 해결','쉬운 비밀번호 재설정으로, 이메일만 적으면 링크를 보내 줘',Z(['이름','생년월일','전화번호','가입일'].map((t,i)=>B(P(30,8+i*24,140,19,5)+BD+SU+'padding:1px 8px;color:var(--sub);font-size:9px',t)).join('')+B(P(30,108,140,24,7)+F+ce(24),'다음 (1/4)')+A(P(30,22),'<b>이메일만 알려 주세요</b>')+A(P(30,46,140,28,8)+BD+SU+'padding:5px 9px','haneul@mail.com')+A(P(30,84,140,30,9)+BL+ce(30),'링크 받기')),'비밀번호 찾기 비번 찾기가 복잡해','네 칸을 채워야 겨우 시작','이메일 한 칸이면 끝'],
+['입력·가입','로그인 상태 유지','Keep Signed In','한 번 로그인하면 다음엔 바로 들어감','로그인 상태 유지를 기본으로 켜서, 앱을 다시 열면 바로 홈이 나오게 해 줘',Z(B(P(40,26,120,24,7)+BD+SU+'padding:3px 9px;color:var(--sub)','아이디')+B(P(40,56,120,24,7)+BD+SU+'padding:3px 9px;color:var(--sub)','비밀번호')+B(P(40,90,120,26,8)+BL+ce(26),'또 로그인')+A(P(14,16)+'font-size:14px','<b>하늘 님, 반가워요</b>')+[0,1,2].map(i=>A(P(14+i*60,48,52,76,10)+`background:${PIC[i]}`)).join('')),'자동 로그인 매번 로그인해야 돼','열 때마다 다시 로그인','열면 바로 내 화면'],
+['입력·가입','터치 영역','Touch Target','손가락으로 누를 수 있는 실제 범위','닫기 아이콘 크기는 그대로 두고, 터치 영역만 44×44px로 넓혀 줘',Z(M('border:2px dashed;border-radius:12px;',P(91,63,18,18)+'border-color:var(--red)',P(66,38,68,68)+'border-color:var(--accent);background:rgba(0,113,227,.1)')+S(P(80,56,40,32)+ce(32)+'font-size:18px','✕')+M('width:34px;height:34px;border-radius:50%;background:rgba(120,120,128,.35);','left:103px;top:76px','left:96px;top:70px')),'44px 아이콘이 잘 안 눌려','딱 맞춰야만 눌림','조금 빗나가도 눌림'],
+['입력·가입','숫자 키패드','Numeric Keypad','숫자만 쓰는 칸에 띄우는 숫자 자판','인증번호 칸을 누르면 글자 자판 대신 숫자 키패드가 뜨게 해 줘',Z(S(P(50,12,100,26,8)+SU+'border:1.5px solid var(--accent);'+ce(23)+'letter-spacing:6px','38|')+B(P(0,52,200,92)+ST)+['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'].flatMap((r,j)=>[...r].map((c,i)=>B(P(6+j*9+i*19,58+j*27,16,22,4)+SU+'text-align:center;line-height:22px;font-size:9px',c))).join('')+A(P(0,52,200,92)+ST)+[1,2,3,4,5,6,7,8,9].map((n,i)=>A(P(8+(i%3)*63,58+Math.floor(i/3)*28,58,23,6)+SU+ce(23)+'font-size:13px',n)).join('')),'전화번호 자판 번호 치기 불편해','작은 글자 자판에서 숫자를 찾음','큰 숫자만 나옴'],
+/* 이동 */
+['이동','앱 바','App Bar','화면 맨 위에 붙어 제목과 버튼을 담는 띠','앨범 화면 위에 뒤로 가기, 제목, 검색만 있는 앱 바를 넣어 줘',Z(C(P(0,0,200,34)+ST,`<b style='display:flex;justify-content:space-between;padding:9px 12px'><span>‹ &nbsp;제주 여행</span><span>⌕</span></b>`)+[0,1,2,3,4,5].map(i=>R(P(8+(i%3)*63,42+Math.floor(i/3)*50,58,45,6)+`background:${PIC[i]}`)).join('')),'상단 그거 헤더'],
+['이동','탭 바','Tab Bar','화면 맨 아래에서 큰 메뉴를 오가는 띠','음악 앱 아래에 홈, 검색, 내 음악 세 칸짜리 탭 바를 넣어 줘',Z(R(P(12,12,84,84,10)+`background:${PIC[4]}`)+R(P(104,12,84,84,10)+`background:${PIC[3]}`)+C(P(0,106,200,38)+ST)+['홈','검색','내 음악'].map((t,i)=>M(P(4+i*64,112,64,26)+ce(26),i==0?'color:var(--accent)':'color:var(--sub)',i==2?'color:var(--accent)':'color:var(--sub)',t)).join('')),'아래 메뉴 하단바 GNB'],
+/* 콘텐츠 */
+['콘텐츠','카드','Card','사진·제목·정보를 한 상자에 담은 묶음','레시피마다 사진, 이름, 조리 시간을 카드 하나로 묶어 줘',Z(C(P(12,14,84,116,12)+SU+'overflow:hidden',`<span style='display:block;height:64px;background:#e39a8b'></span><b style='display:block;padding:8px 9px 0'>토마토 파스타</b><span style='padding:0 9px;color:var(--sub)'>20분</span>`)+R(P(104,14,84,116,12)+SU+BD+'overflow:hidden',`<span style='display:block;height:64px;background:#8fbf8f'></span><b style='display:block;padding:8px 9px 0'>샐러드</b><span style='padding:0 9px;color:var(--sub)'>10분</span>`)),'네모 박스 tile 네모난 상자'],
+['콘텐츠','배지','Badge','아이콘 위에 붙어 새 소식을 알리는 작은 표시','메시지 아이콘에 안 읽은 개수를 배지로 붙여 줘',Z(S(P(74,46,52,52,14)+'background:var(--green);color:#fff;'+ce(50)+'font-size:24px','✉')+M(P(112,34,26,24,12)+'background:var(--red);color:#fff;'+ce(24)+'font-size:12px','transform:scale(0)','transform:scale(1)','3')),'빨간 숫자 뱃지 tag label'],
+['콘텐츠','디바이더','Divider','내용의 경계를 보여 주는 얇은 선','영수증에서 주문 내역과 합계 사이에 디바이더를 넣어 줘',Z([['김밥','3,500',18],['라면','4,500',38]].map(r=>S(P(24,r[2],152),`<span style='display:flex;justify-content:space-between'><span>${r[0]}</span><span>${r[1]}</span></span>`)).join('')+M('left:24px;height:2px;top:74px;background:var(--accent);','width:0','width:152px')+M('left:24px;width:152px;font-weight:700;','top:58px','top:88px',`<span style='display:flex;justify-content:space-between'><span>합계</span><span>8,000</span></span>`)),'구분선 가로줄 separator 세퍼레이터','어디까지가 내역인지 헷갈림','선 하나로 합계가 나뉨'],
+['콘텐츠','리스트 아이템','List Item','목록을 이루는 한 줄','연락처의 리스트 아이템마다 사진, 이름, 한 줄 소개를 넣어 줘',Z(['엄마','하늘','바다'].map((t,i)=>(i==1?C:R)(P(8,8+i*44,184,40,9)+SU,`<span style='position:absolute;left:8px;top:6px;width:28px;height:28px;border-radius:50%;background:${PIC[i]}'></span><b style='position:absolute;left:46px;top:5px'>${t}</b><span style='position:absolute;left:46px;top:20px;color:var(--sub)'>${['저녁 먹었니?','내일 봐!','사진 보냈어'][i]}</span>`)).join('')),'줄줄이 목록 한 줄'],
+['콘텐츠','아바타','Avatar','사람을 대신 보여 주는 작은 얼굴 그림','댓글 앞에 쓴 사람의 아바타를 붙이고, 사진이 없으면 이름 첫 글자를 보여 줘',Z([0,1].map(i=>C(P(16,20+i*58,40,40,20)+`background:${PIC[i+2]};color:#fff;`+ce(40)+'font-size:16px',['하','바'][i])+R(P(68,26+i*58),`<b>${['하늘','바다'][i]}</b>`)+R(P(68,44+i*58),['정말 멋져요','저도 가 보고 싶어요'][i])).join('')),'동그란 프로필 얼굴 사진'],
+/* 상태·피드백 */
+['상태·피드백','프로그레스','Progress','얼마나 끝났는지 보여 주는 막대','영상을 올리는 동안 프로그레스 막대와 남은 시간을 보여 줘',Z(S(P(24,36),'<b>영상 올리는 중</b>')+B(P(150,36,30)+'text-align:right','8%')+A(P(150,36,30)+'text-align:right','85%')+S(P(24,60,156,10,5)+F)+M('left:24px;top:60px;height:10px;border-radius:5px;'+BL,'width:12px','width:133px')+B(P(24,80)+'color:var(--sub)','2분 남음')+A(P(24,80)+'color:var(--sub)','곧 끝나요')),'진행률 막대 progress bar 차오르는'],
+['상태·피드백','스켈레톤','Skeleton','내용이 오기 전에 보여 주는 회색 밑그림','뉴스를 불러오는 동안 기사 모양의 스켈레톤을 보여 줘',Z(B(P(0,60,200)+'text-align:center;color:var(--sub)','(하얀 화면)')+[0,1].map(i=>A(P(14,18+i*58,50,46,8)+F,`<span class='shim'></span>`)+A(P(74,24+i*58,108,9,5)+F,`<span class='shim'></span>`)+A(P(74,44+i*58,70,9,5)+F,`<span class='shim'></span>`)).join('')),'회색 깜빡이 로딩 skeleton loader','멈춘 건지 알 수 없음','곧 뭐가 나올지 짐작됨'],
+['상태·피드백','엠프티 스테이트','Empty State','보여 줄 것이 없을 때의 안내 화면','장바구니가 비었을 때 엠프티 스테이트로 안내 한 줄과 쇼핑하기 버튼을 넣어 줘',Z(S(P(14,12),'<b>장바구니</b>')+A(P(80,34,40,40,20)+ST+ce(40)+'font-size:18px','🛒')+A(P(0,80,200)+'text-align:center','아직 담은 게 없어요')+A(P(60,102,80,26,13)+BL+ce(26),'쇼핑하기')),'빈 화면 아무것도 없을 때','고장 난 것처럼 텅 빔','이유와 다음 할 일이 보임'],
+['상태·피드백','에러 스테이트','Error State','문제가 생겼을 때 이유와 해결법을 알리는 화면','에러 스테이트에는 코드 말고 쉬운 말로 이유를 적고, 다시 시도 버튼을 넣어 줘',Z(B(P(0,48,200)+'text-align:center;font-family:monospace;color:var(--red);font-size:12px','ERROR 0x80072<br>요청 실패')+A(P(0,34,200)+'text-align:center;font-size:13px','<b>와이파이가 끊겼어요</b>')+A(P(0,56,200)+'text-align:center;color:var(--sub)','쓰던 글은 저장해 뒀어요')+A(P(56,84,88,28,14)+BL+ce(28),'다시 시도')),'오류 났을 때','무슨 뜻인지, 뭘 해야 할지 모름','이유와 할 일이 분명함'],
+['상태·피드백','디스에이블드','Disabled','아직 누를 수 없는 상태','인원을 고르기 전에는 예약 버튼을 디스에이블드로 두고, 이유를 옆에 적어 줘',Z(S(P(20,18),'<b>인원</b>')+[1,2,3].map((n,i)=>M(P(20+i*56,38,48,28,8)+ce(26)+BD,SU,i==1?BL:SU,n+'명')).join('')+M(P(20,84,160,32,9)+ce(32),'background:var(--fill);color:var(--sub)',BL,'예약하기')+B(P(0,121,200)+'text-align:center;color:var(--sub)','인원을 먼저 골라 주세요')),'비활성 회색 버튼','인원을 안 골라서 잠김','고르면 바로 열림',['잠김','풀림']],
+['상태·피드백','옵티미스틱 UI','Optimistic UI','서버를 기다리지 않고 결과를 먼저 보여 줌','팔로우 버튼에 옵티미스틱 UI를 적용해, 누르는 즉시 팔로잉으로 바꿔 줘',Z(S(P(78,16,44,44,22)+`background:${PIC[2]}`)+S(P(0,64,200)+ce(16),'하늘')+M(P(50,90,100,32,16)+ce(32),'background:var(--fill);color:var(--sub)','background:var(--ink);color:var(--bg)')+B(P(50,90,100,32)+ce(32)+'color:var(--sub)',`<span style='display:inline-block;vertical-align:-3px' class='sp'></span> 기다리는 중`)+A(P(50,90,100,32)+ce(32)+'color:var(--bg)','✓ 팔로잉')),'좋아요 낙관적 느려','누르고 1초 기다림','누르자마자 바뀜'],
+['상태·피드백','토스트','Toast','잠깐 떴다 저절로 사라지는 알림','메모를 저장하면 확인 창 대신 토스트로 “저장했어요”를 2초만 보여 줘',Z(rows([16,32,48,64,80])+B(P(0,0,200,144)+'background:rgba(0,0,0,.4)')+M('border-radius:12px;text-align:center;font-weight:600;','left:35px;top:36px;width:130px;height:72px;line-height:34px;background:var(--surf);color:var(--ink)','left:50px;top:108px;width:100px;height:26px;line-height:26px;background:var(--ink);color:var(--bg)','저장했어요')+B(P(70,76,60,22,7)+BL+ce(22),'확인')),'하단 알림 스낵바 snackbar 잠깐 떴다','하던 일을 막고 확인을 눌러야 함','방해 없이 알리고 사라짐'],
+['상태·피드백','오프라인 스테이트','Offline State','인터넷이 끊겨도 볼 수 있는 건 계속 보여 줌','지하철에서 끊겨도 쓰도록, 오프라인 스테이트에서는 저장된 글을 보여 주고 위에 작게 알려 줘',Z(B(P(0,44,200)+'text-align:center;font-size:28px;line-height:1','⚠')+B(P(0,82,200)+'text-align:center','인터넷 연결 없음')+A(P(0,0,200,24)+'background:var(--ink);color:var(--bg);text-align:center;line-height:24px','오프라인 · 저장된 글이에요')+[0,1].map(i=>A(P(12,36+i*52,44,42,8)+`background:${PIC[i]}`)+A(P(66,44+i*52,110,8,4)+F)+A(P(66,60+i*52,74,8,4)+F)).join('')),'연결 끊김 인터넷 끊겼을 때','아무것도 못 함','저장된 글은 계속 읽음'],
+['상태·피드백','버튼 로딩','Button Loading','처리 중임을 버튼 안에서 보여 줌','결제 버튼에 버튼 로딩을 넣어, 두 번 눌리지 않게 잠가 줘',Z(S(P(0,26,200)+'text-align:center;font-size:18px','<b>12,000원</b>')+M(P(30,66,140,36,10)+ce(36)+BL,'','opacity:.75')+B(P(30,66,140,36)+ce(36)+'color:#fff','결제하기')+A(P(30,66,140,36)+ce(36)+'color:#fff',`<span style='display:inline-block;vertical-align:-3px' class='sp'></span> 결제 중`)+B(P(0,112,200)+'text-align:center;color:var(--red)','눌렸나? 또 눌러 봄')),'스피너 저장됐는지 모르겠어','반응이 없어 여러 번 누름','눌린 걸 바로 앎'],
+['상태·피드백','이미지 자리 고정','Reserved Space','사진이 뜨기 전에 자리를 미리 비워 둠','이미지 자리 고정을 적용해, 사진이 늦게 떠도 글이 밀려 내려가지 않게 해 줘',Z(M('left:14px;width:172px;border-radius:8px;','top:14px;height:0;background:#8db7de','top:14px;height:64px;background:var(--fill)')+A(P(14,14,172,64)+ce(64)+'color:var(--sub);font-weight:400','사진 자리')+M('left:14px;','top:18px','top:88px','<b>제주 바다 앞 카페</b>')+M('left:14px;color:var(--sub);','top:38px','top:106px','읽던 글')+B(P(14,64,172,64,8)+'border:2px dashed var(--red);color:var(--red);text-align:center;line-height:60px','↓ 사진이 뜨면 글이 밀림')),'레이아웃 밀림 CLS 화면이 덜컥 밀려','읽던 줄을 놓침','글이 제자리에 있음'],
+['상태·피드백','말줄임','Ellipsis','긴 글을 한 줄에서 자르고 …을 붙임','플레이리스트의 노래 제목은 말줄임으로 한 줄만 보여 줘',Z(B(P(14,14,130),'비 오는 날 창가에 앉아 혼자 듣기 좋은 아주 긴 제목의 노래')+B(P(14,84,130),'여름밤 산책길에 생각나는 노래')+[0,1,2].map(i=>A(P(14,18+i*40,130)+'white-space:nowrap;overflow:hidden;text-overflow:ellipsis',['비 오는 날 창가에 앉아 혼자 듣기 좋은 노래','여름밤 산책길에 생각나는 노래','아침'][i])+A(P(14,42+i*40,172,1)+F)).join('')+M('left:160px;','top:32px','top:18px','3:12')+M('left:160px;','top:90px','top:58px','4:05')),'점점점 글이 너무 길어','줄마다 높이가 들쭉날쭉','한 줄씩 가지런함'],
+['상태·피드백','그라데이션 스크림','Scrim','사진 위 글자가 읽히게 까는 옅은 그늘','노을 사진 아래쪽에 그라데이션 스크림을 깔아 흰 제목이 읽히게 해 줘',Z(S(P(0,0,200,144)+'background:linear-gradient(#f7b27a,#fde9cf)')+S(P(136,28,34,34,17)+'background:#fff6dc')+S(P(0,84,200,60)+'background:#f8e6d0;'+HILL)+A(P(0,40,200,104)+'background:linear-gradient(transparent,rgba(0,0,0,.72))')+S(P(16,98)+'color:#fff;font-size:18px','<b>노을 맛집 7곳</b>')),'어두운 그라디언트 사진 위 글씨가 안 보여','밝은 사진에 제목이 묻힘','그늘 덕분에 또렷함'],
+/* 채팅 */
+['채팅','메시지 그룹핑','Message Grouping','한 사람이 이어 보낸 말을 한 묶음으로','메시지 그룹핑으로, 이어 보낸 말에는 얼굴을 한 번만 보여 줘',Z(['어디야?','나 도착했어','2번 출구!'].map((t,i)=>M('left:12px;width:26px;height:26px;border-radius:50%;background:#8db7de;',`top:${10+i*44}px;opacity:1`,`top:14px;opacity:${i?0:1}`)+M('left:46px;border-radius:12px;padding:5px 11px;'+ST,`top:${11+i*44}px`,`top:${14+i*30}px`,t)).join('')),'말풍선 프로필이 계속 반복돼','얼굴이 세 번 반복됨','한 사람의 말로 읽힘'],
+['채팅','내 말풍선만 강조색','Accent on Mine','색은 내가 한 말에만 써서 구분함','단체 채팅에서 내 말풍선만 강조색으로 하고, 나머지는 회색으로 통일해 줘',Z([['저녁 뭐 먹지?',0,'#f4c17a'],['피자 어때',0,'#8fbf8f'],['좋아!',1,'#b7a3d6'],['7시에 봐',0,'#e39a8b']].map((x,i)=>M(`top:${10+i*32}px;${x[1]?'right:12px':'left:12px'};border-radius:12px;padding:5px 11px;`,`background:${x[2]};color:#1d1d1f`,x[1]?BL:'background:var(--stage);color:var(--ink)',x[0])).join('')),'색상 채팅 색이 어지러워','누가 나인지 헷갈림','파란 게 나'],
+['채팅','시간 표시 줄이기','Timestamp','대화가 한참 끊겼을 때만 시간을 보여 줌','시간 표시 줄이기를 적용해, 한 시간 넘게 쉬었을 때만 가운데에 시각을 넣어 줘',Z([['잘 자!',0],['너도~',1],['굿모닝',0]].map((x,i)=>M(`${x[1]?'right:12px':'left:12px'};border-radius:12px;padding:5px 11px;${x[1]?BL:ST}`,`top:${10+i*44}px`,`top:${[10,40,102][i]}px`,x[0])+B(`${x[1]?'right:68px':'left:74px'};top:${16+i*44}px;color:var(--sub);font-size:9px`,['23:10','23:10','07:30'][i])).join('')+A(P(0,77,200)+'text-align:center;color:var(--sub)','오전 7:30')),'타임스탬프 시간이 너무 많이 떠','말마다 시각이 붙어 산만함','밤이 지난 곳만 표시'],
+['채팅','읽음 표시는 마지막만','Read Receipt','어디까지 읽었는지 한 곳에만 표시','읽음 표시는 마지막만 남겨서, 상대가 본 위치를 얼굴 하나로 보여 줘',Z(['사진 보냈어','이 옷 어때?','파란색도 있어'].map((t,i)=>S(`right:14px;top:${10+i*34}px;border-radius:12px;padding:5px 11px;`+BL,t)+B(`left:36px;top:${16+i*34}px;color:var(--sub)`,'읽음')).join('')+A(P(170,112,18,18,9)+'background:#8fbf8f')+A(P(126,114)+'color:var(--sub)','읽음')),'읽음이 줄줄이 떠','읽음이 세 번 반복됨','여기까지 봤다는 표시 하나'],
+['채팅','전송 실패 재시도','Retry','못 보낸 말을 지우지 않고 다시 보내게 함','전송 실패 재시도를 넣어, 못 보낸 말은 흐리게 남기고 다시 보내기를 붙여 줘',Z(S(P(12,14)+ST+'border-radius:12px;padding:5px 11px','주소 알려 줘')+B(P(30,62,140,44,10)+BD+SU+ce(44),'전송에 실패했습니다')+A('right:14px;top:54px;border-radius:12px;padding:5px 11px;'+BL,'한강로 12, 3층')+A('right:14px;top:86px;color:var(--red);font-weight:600','↻ 다시 보내기')),'리트라이 안 간 메시지가 사라져','쓴 글이 사라져 처음부터 다시','한 번 눌러 다시 보냄'],
+/* 탭바 모션 */
+['탭바 모션','슬라이딩 인디케이터','Sliding Indicator','선택 표시가 옆 메뉴로 미끄러져 감','탭을 바꾸면 슬라이딩 인디케이터가 0.3초 동안 미끄러지게 해 줘',Z(rows([18,34,50])+S(P(8,102,184,36,18)+ST)+M('top:106px;width:42px;height:28px;border-radius:14px;'+BL,'left:15px','left:141px')+tabs(S,'rgba(140,140,148,.75)')),'선택 이동 탭 이동을 고급스럽게'],
+['탭바 모션','글로우 액센트','Glow Accent','고른 메뉴 뒤에서 은은하게 번지는 빛','어두운 탭 바에서 고른 메뉴 뒤에 글로우 액센트를 25% 정도로 옅게 넣어 줘',Z(S(P(8,102,184,36,18)+'background:#2c2c2f')+M(P(48,90,60,60,30)+'background:radial-gradient(#7db8ff,transparent 68%)','opacity:0','opacity:.7')+[0,1,2,3].map(i=>M(P(25+i*42,109,22,22,7),'background:#6e6e73',i==1?'background:#fff':'background:#6e6e73')).join('')+rows([18,34,50],s=>S(s+'opacity:.25')),'background:#111;'),'빛 번짐 선택한 탭을 빛나게'],
+['탭바 모션','아이콘 모프','Icon Morph','선 아이콘이 채워진 모양으로 변함','저장 버튼을 누르면 책갈피 선이 채워지는 아이콘 모프를 넣어 줘',Z(M(P(64,36,72,72)+'color:var(--accent)','transform:scale(.9)','transform:scale(1.05)',`<svg width='72' height='72' viewBox='0 0 24 24'><path d='M6 4h12v16l-6-4.5L6 20Z' stroke-linejoin='round'/></svg>`)+M(P(64,36,72,72)+'color:var(--accent)','clip-path:inset(100% 0 0 0);transform:scale(.9)','clip-path:inset(0);transform:scale(1.05)',`<svg width='72' height='72' viewBox='0 0 24 24' style='fill:var(--accent)'><path d='M6 4h12v16l-6-4.5L6 20Z' stroke-linejoin='round'/></svg>`)),'채워진 아이콘 아이콘이 변하게'],
+['탭바 모션','라벨 리빌','Label Reveal','고른 메뉴만 옆으로 이름이 펼쳐짐','고른 탭만 라벨 리빌로 이름을 펼치고, 나머지는 아이콘만 남겨 줘',Z(rows([18,34,50])+S(P(8,102,184,36,18)+ST)+['홈','음악','저장'].map((t,i)=>M('top:106px;height:28px;border-radius:14px;overflow:hidden;line-height:28px;font-weight:600;padding-left:30px;white-space:nowrap;',(i==0?BL+'width:64px':'background:transparent;color:transparent;width:30px')+`;left:${[16,92,140][i]}px`,(i==1?BL+'width:64px':'background:transparent;color:transparent;width:30px')+`;left:${[16,60,140][i]}px`,t)+M('top:112px;width:16px;height:16px;border-radius:5px;',`left:${[24,99,147][i]}px;background:${i==0?'#fff':'var(--sub)'}`,`left:${[23,68,147][i]}px;background:${i==1?'#fff':'var(--sub)'}`)).join('')),'이름 펼침 누른 탭만 글자 나오게'],
+['탭바 모션','프레스 피드백','Press Feedback','누르는 순간 살짝 눌려 들어가는 반응','좋아요 버튼에 프레스 피드백을 넣어, 누르는 동안 0.95배로 줄여 줘',Z(M(P(40,48,120,48,14)+BL+ce(48)+'font-size:14px','transform:scale(1);box-shadow:0 8px 18px rgba(0,113,227,.35)','transform:scale(.88);box-shadow:0 1px 3px rgba(0,113,227,.4)','좋아요')+M('width:36px;height:36px;border-radius:50%;background:rgba(120,120,128,.45);','left:130px;top:96px;opacity:.5','left:104px;top:70px;opacity:1')),'눌림 효과 누르는 느낌 나게'],
+['탭바 모션','세이프 에어리어 패딩','Safe Area Padding','휴대폰 가장자리에 가리지 않게 비워 둔 여백','아이폰 아래쪽 막대에 버튼이 겹치지 않게 세이프 에어리어 패딩을 넣어 줘',Z(rows([18,34,50])+M('left:16px;width:168px;height:34px;border-radius:10px;'+BL+ce(34),'top:108px','top:82px','주문하기')+S(P(66,133,68,5,3)+'background:var(--ink)')),'노치 하단 여백 아래쪽이 잘려','시스템 막대가 버튼을 가림','막대 위로 버튼이 올라옴'],
+/* 그래프 */
+['그래프','크로스헤어','Crosshair','그래프에서 손가락을 따라다니는 세로선','기온 그래프에 크로스헤어를 넣어, 짚은 시각의 기온을 읽어 줘',Z(S(P(0,40,200,100),line('M10 70L45 58L80 28L115 14L150 34L190 60','var(--ink)'))+M('top:30px;width:1.5px;height:104px;background:var(--accent);','left:45px','left:115px')+M('width:10px;height:10px;border-radius:50%;'+BL,'left:41px;top:93px','left:111px;top:49px')+M('top:8px;border-radius:6px;padding:2px 8px;'+BL,'left:14px;opacity:1','left:84px;opacity:0','9시 12°')+M('top:8px;border-radius:6px;padding:2px 8px;'+BL,'left:14px;opacity:0','left:84px;opacity:1','15시 24°')),'기준선 따라다니는 세로줄'],
+['그래프','툴팁','Tooltip','가리키면 옆에 뜨는 짧은 설명','막대를 가리키면 정확한 걸음 수가 툴팁으로 뜨게 해 줘',Z([40,62,84,50,70].map((h,i)=>M(`left:${20+i*34}px;top:${134-h}px;width:24px;height:${h}px;border-radius:5px;`,F,i==2?BL:F)).join('')+A(P(62,18,76,24,7)+'background:var(--ink);color:var(--bg);'+ce(24),'8,412걸음')+M('width:26px;height:26px;border-radius:50%;background:rgba(120,120,128,.45);','left:160px;top:110px','left:88px;top:84px')),'말풍선 도움말 toggletip 올리면 숫자 뜨는'],
+['그래프','레전드 토글','Legend Toggle','색 이름표를 눌러 선을 숨기고 보임','도시 이름을 누르면 그 선만 숨겨지는 레전드 토글을 넣어 줘',Z(S(P(16,10,56,22,11)+BD+ce(20)+'color:var(--accent)','● 서울')+M(P(80,10,56,22,11)+BD+ce(20),'color:var(--red);opacity:1','color:var(--sub);opacity:.5;text-decoration:line-through','● 부산')+S(P(0,42,200,100),line('M10 80L55 50L100 60L145 25L190 35'))+M(P(0,42,200,100),'opacity:1','opacity:0',line('M10 40L55 66L100 30L145 62L190 70','var(--red)'))),'범례 선 껐다 켰다'],
+['그래프','브러시 앤 줌','Brush & Zoom','일부 구간을 골라 크게 펼쳐 봄','1년 그래프 아래에 브러시 앤 줌을 넣어, 고른 한 달만 크게 보여 줘',Z(M(P(10,10,180,76)+'transform-origin:60% 50%;','transform:scaleX(1);opacity:1','transform:scaleX(2.4);opacity:0',line('M0 50L20 40L40 55L60 30L80 45L100 12L110 40L120 20L140 48L160 30L180 38','var(--accent)',180,76))+A(P(10,10,180,76),line('M0 40L45 22L90 12L135 58L180 26','var(--accent)',180,76))+S(P(10,98,180,32,7)+ST,line('M0 22L20 17L40 25L60 14L80 21L100 6L110 18L120 9L140 22L160 14L180 17','var(--sub)',180,32))+M('top:98px;height:32px;border:2px solid var(--accent);border-radius:7px;','left:10px;width:180px','left:96px;width:40px')+B(P(14,6)+'color:var(--sub)','1년')+A(P(14,6)+'color:var(--sub)','7월')),'확대 드래그 일부만 크게'],
+['그래프','드릴다운','Drill-down','큰 숫자를 눌러 속 내용으로 들어감','이번 달 지출 원그래프에서 식비를 누르면 장보기, 외식, 카페로 드릴다운해 줘',Z(M(P(16,34,76,76,38)+'background:conic-gradient(var(--accent) 0 45%,#f4c17a 45% 75%,#8fbf8f 75%);','transform:scale(1);opacity:1','transform:scale(1.5);opacity:0')+B(P(108,44),'<b style="color:var(--accent)">식비 45%</b><br>교통 30%<br>취미 25%'.replace(/"/g,"'"))+A(P(16,14),'<b>‹ 식비</b>')+[['장보기',120],['외식',86],['카페',40]].map((x,i)=>A(P(16,42+i*32),x[0])+M(`left:60px;top:${42+i*32}px;height:16px;border-radius:5px;`+BL,'width:0;opacity:0',`width:${x[1]}px;opacity:1`)).join('')),'상세 들어가기 누르면 자세히'],
+['그래프','델타 인디케이터','Delta Indicator','지난번보다 올랐는지 내렸는지 알리는 화살표','몸무게 옆에 델타 인디케이터로 지난주보다 얼마나 변했는지 보여 줘'.replace('몸무게','방문자 수'),Z(S(P(24,34)+'color:var(--sub)','오늘 방문자')+S(P(24,50)+'font-size:34px;line-height:1.2','<b>1,284</b>')+A(P(24,98,118,24,12)+'background:rgba(36,138,61,.16);color:var(--green);'+ce(24),'▲ 12% 지난주보다')),'증감 화살표 올랐는지 내렸는지','많은 건지 적은 건지 모름','늘고 있다는 걸 바로 앎'],
+['그래프','스파크라인','Sparkline','숫자 옆에 붙는 손톱만 한 그래프','주식 목록의 가격 옆마다 일주일 흐름을 스파크라인으로 그려 줘',Z([['하늘전자','52,300','M0 22L14 18L28 20L42 10L56 4','var(--green)'],['바다식품','18,900','M0 4L14 10L28 8L42 18L56 22','var(--red)']].map((x,i)=>S(P(14,26+i*54),`<b>${x[0]}</b>`)+A(P(78,24+i*54,56,26),line(x[2],x[3],56,26))+S(`right:14px;top:${26+i*54}px`,x[1])).join('')+S(P(14,72,172,1)+F)),'추세선 미니 그래프 숫자 밑 작은','지금 가격만 보임','오르는 중인지도 보임'],
+/* 디자인 원칙 */
+['디자인 원칙','비주얼 하이어라키','Visual Hierarchy','중요한 것부터 눈에 들어오게 크기에 차이를 둠','공연 포스터에 비주얼 하이어라키를 주어 제목, 날짜, 장소 순서로 읽히게 해 줘',Z([['여름밤 재즈','top:26px;font-size:13px','top:22px;font-size:29px;font-weight:800'],['8월 15일 저녁 7시','top:56px;font-size:13px','top:70px;font-size:14px;font-weight:600'],['시민공원 야외무대','top:86px;font-size:13px','top:98px;font-size:10px;opacity:.7']].map(x=>M('left:18px;color:#fff;white-space:nowrap;line-height:1.3;',x[1],x[2],x[0])).join(''),'background:#23395d;'),'눈에 띄게 위계 크기','뭐부터 읽을지 모름','제목 → 날짜 → 장소 순으로 읽힘'],
+['디자인 원칙','그리드 정렬','Grid Alignment','보이지 않는 줄에 맞춰 가지런히 놓음','사진 여섯 장을 3열 그리드 정렬로, 간격 8px에 맞춰 줘',Z([[8,14,50,40],[70,6,58,52],[140,20,46,38],[16,68,60,48],[84,74,44,56],[136,66,54,44]].map((b,i)=>M(`background:${PIC[i]};border-radius:6px;`,P(...b),P(14+(i%3)*60,14+Math.floor(i/3)*60,52,52))).join('')),'정렬 줄맞춤 줄이 안 맞아','크기도 줄도 제각각','세로줄과 가로줄이 맞음'],
+['디자인 원칙','보더 레디어스','Border Radius','모서리를 얼마나 둥글릴지 정한 값','예약 화면의 사진, 입력칸, 버튼을 보더 레디어스 12px로 똑같이 맞춰 줘',Z([[14,54,'#8db7de',0],[76,24,'var(--fill)',20],[108,26,'var(--accent)',4]].map(x=>M(`left:24px;width:152px;top:${x[0]}px;height:${x[1]}px;background:${x[2]};`,`border-radius:${x[3]}px`,'border-radius:12px')).join('')),'둥글게 모서리','각진 것과 둥근 것이 섞임','모두 같은 둥글기라 한 세트'],
+['디자인 원칙','명도 대비 4.5:1','Contrast Ratio','글자와 바탕의 밝기 차이','안내문 글자색을 명도 대비 4.5:1 이상으로 진하게 바꿔 줘',Z(M('left:18px;top:28px;font-size:14px;line-height:1.7;','color:#c7c7cc','color:#3a3a3c','<b>우산을 챙기세요</b><br>오후부터 비가 옵니다')+B(P(18,100)+'color:#6e6e73','대비 1.7 : 1')+A(P(18,100)+'color:#1c7c34;font-weight:700','대비 11 : 1 ✓'),'background:#fff;'),'글자 안 보임 접근성 글자가 흐려','햇빛 아래서는 안 보임','어디서나 읽힘'],
+['디자인 원칙','타입 스케일','Type Scale','글자 크기를 몇 단계로 정해 두고 씀','글자는 제목 24, 소제목 16, 본문 12의 타입 스케일로만 써 줘',Z([['오늘의 요리',19,24,800,12,12],['재료',21,16,700,42,48],['두부 한 모, 파 한 줄',13,12,400,74,72],['만드는 법',15,16,700,94,96],['물을 끓여요',17,12,400,116,120]].map(x=>M('left:18px;white-space:nowrap;line-height:1.2;',`font-size:${x[1]}px;top:${x[4]}px;font-weight:500`,`font-size:${x[2]}px;top:${x[5]}px;font-weight:${x[3]}`,x[0])).join('')),'글자 크기가 제각각','크기가 다섯 가지라 어수선','세 가지라 구조가 보임'],
+['디자인 원칙','스페이싱 스케일','Spacing Scale','간격을 정해 둔 숫자로만 씀','스페이싱 스케일을 정해, 붙는 것끼리는 8px, 묶음 사이는 24px로 띄워 줘',Z([[4,4,'이름'],[38,27,'김하늘'],[60,66,'전화번호'],[100,89,'010-0000-0000']].map((x,i)=>M('left:20px;'+(i%2?'':'font-weight:700;'),`top:${x[0]+6}px`,`top:${x[1]+10}px`,x[2])).join('')+A(P(130,29,34,8)+'background:rgba(0,113,227,.35);font-size:8px;line-height:8px;text-align:center','8')+A(P(130,52,34,24)+'background:rgba(224,53,43,.3);font-size:9px;line-height:24px;text-align:center','24')+A(P(130,91,34,8)+'background:rgba(0,113,227,.35);font-size:8px;line-height:8px;text-align:center','8')),'여백 간격 여백 좀 줘','간격이 들쭉날쭉해 짝이 안 보임','가까운 것끼리 한 묶음'],
+['디자인 원칙','어포던스','Affordance','보기만 해도 어떻게 쓰는지 아는 생김새','예약하기가 글자처럼 보이니, 어포던스를 주어 누르는 버튼처럼 만들어 줘',Z(S(P(20,24)+'font-size:14px','<b>한강 요트 체험</b>')+S(P(20,46)+'color:var(--sub)','1시간 · 2명')+M('left:20px;top:82px;height:36px;line-height:36px;font-weight:600;text-align:center;border-radius:10px;','width:48px;color:var(--ink);background:transparent;font-weight:400',`width:160px;${BL}box-shadow:0 5px 12px rgba(0,113,227,.35)`,'예약하기')),'버튼처럼 버튼 같지가 않아','그냥 글자로 보임','누르고 싶어짐'],
+['디자인 원칙','칸소 簡素','Kanso','단순함. 없어도 되는 것을 다 덜어 냄','날씨 첫 화면을 칸소로, 지금 기온과 날씨 하나만 남겨 줘',Z(S(P(0,0,200,144)+'background:#dcebf7')+['습도 40%','바람 2m/s','자외선 3','미세먼지','일출 6:12','기압 1013'].map((t,i)=>B(P(8+(i%3)*63,76+Math.floor(i/3)*32,58,27,6)+'background:#fff;color:#1d1d1f;border:1px solid #9bb;text-align:center;line-height:25px;font-size:9px',t)).join('')+B(P(8,6,184,18,4)+'background:#e0352b;color:#fff;text-align:center;line-height:18px;font-size:9px','🔥 지금 우산 특가 보러 가기')+M('width:26px;height:26px;border-radius:50%;background:#f7b733;','left:52px;top:36px','left:87px;top:24px')+M('color:#1d1d1f;font-weight:300;line-height:1;','left:92px;top:34px;font-size:30px','left:59px;top:62px;font-size:54px','23°')),'단순함 일본 미니멀 깔끔하게','정작 기온이 안 보임','기온 하나만 또렷함'],
+['디자인 원칙','유겐 幽玄','Yūgen','깊은 여운. 다 보여 주지 않고 상상하게 함','영화 예고 화면에 유겐을 담아, 안개로 산을 반쯤 가리고 제목만 남겨 줘',Z(M(P(0,0,200,144),'background:#7fb3dd','background:#2b3442')+M('width:30px;height:30px;border-radius:50%;background:#fff3cf;','left:150px;top:14px;opacity:1','left:130px;top:22px;opacity:.75')+M(P(0,44,200,100)+HILL,'background:#3f7d4c','background:#141a22')+M('left:-20px;width:240px;height:90px;background:linear-gradient(transparent,#aab4c0 55%,#c3cbd4);filter:blur(5px);','top:150px;opacity:0','top:72px;opacity:.95')+B(P(8,8,132)+'background:rgba(255,255,255,.92);color:#1d1d1f;border-radius:6px;padding:5px 7px;font-size:8px','주인공이 산에서 잃어버린 동생을 찾다가 결국 만나는 이야기. 출연 김OO, 이OO. 감독 박OO.')+A(P(0,108,200)+'text-align:center;color:#2b3442;letter-spacing:8px;font-size:12px','<b>그 산</b>')),'은은함 일본 여운 신비 글이 너무 많아','줄거리까지 다 말해 버림','안개 너머가 궁금해짐'],
+['디자인 원칙','후킨세이 不均整','Fukinsei','비대칭의 균형. 일부러 가운데를 피해 놓음','전시 포스터를 후킨세이로, 큰 원은 왼쪽 아래로 치우치고 작은 제목은 오른쪽 위에 놓아 줘',Z(M('border-radius:50%;background:#c8452f;','left:68px;top:20px;width:64px;height:64px','left:-22px;top:40px;width:128px;height:128px')+M('color:#1d1d1f;font-weight:700;white-space:nowrap;','left:78px;top:94px;font-size:15px','left:142px;top:20px;font-size:15px','달과 돌')+M('color:#6b655c;white-space:nowrap;font-size:9px;','left:85px;top:116px','left:142px;top:42px','봄 전시')+M('height:1px;background:#6b655c;','left:100px;top:112px;width:0','left:142px;top:62px;width:40px'),'background:#f1ece2;'),'비대칭 일본 다 똑같아 보여','한가운데라 반듯하지만 밋밋함','큰 원과 작은 글자, 빈 곳이 서로 균형을 이룸'],
+['디자인 원칙','시부이 渋い','Shibui','은근한 멋. 튀지 않는데 볼수록 좋음','찻집 메뉴판을 시부이로, 원색 대신 흙빛과 먹색의 차분한 색만 써 줘',Z(M(P(0,0,200,144),'background:#ffe600','background:#e6dfd1')+M(P(116,0,84,144),'background:#ff2d95','background:#5d6353')+M(P(134,50,48,36)+'border-radius:4px 4px 22px 22px;','background:#00c2ff','background:#b8a88a')+M(P(138,46,40,8)+'border-radius:50%;','background:#7dff3c','background:#7c8a5c')+M('left:18px;top:34px;font-size:21px;font-weight:700;','color:#e6002d','color:#33302a','말차')+M('left:18px;top:66px;font-size:11px;','color:#5b00ff;font-weight:700','color:#6d675a;font-weight:400','따뜻한 한 잔')+M('left:18px;top:92px;font-size:11px;','color:#5b00ff;font-weight:700','color:#6d675a;font-weight:400','6,000')),'절제 일본 색이 너무 튀어 차분','색끼리 서로 소리침','색을 낮추니 차가 먼저 보임'],
+['디자인 원칙','시젠 自然','Shizen','자연스러움. 억지로 꾸민 티가 나지 않음','식물 앱을 시젠으로, 번쩍이는 효과를 빼고 잎과 흙에서 온 색과 모양을 써 줘',Z(M(P(0,0,200,144),'background:linear-gradient(135deg,#6a00ff,#00e0ff)','background:linear-gradient(135deg,#f2eee3,#f2eee3)')+M(P(82,84,36,40),'background:#c0c0c8;border:3px solid #fff;border-radius:0','background:#b9825a;border:0 solid #fff;border-radius:3px 3px 12px 12px')+M(P(98,46,3,42),'background:#0f0','background:#5f7f4f')+[[70,40,-32],[100,30,28],[74,62,-12]].map(x=>M(`left:${x[0]}px;top:${x[1]}px;width:32px;height:20px;`,'background:#0f0;border:2px solid #fff;border-radius:0;transform:rotate(0)',`background:#7d9c66;border:0 solid #fff;border-radius:100% 0;transform:rotate(${x[2]}deg)`)).join('')),'자연스러움 일본 꾸밈','네온과 각진 테두리로 만든 티','잎은 잎처럼, 화분은 흙처럼'],
+['디자인 원칙','세이자쿠 静寂','Seijaku','고요함. 소란을 끄고 숨 돌릴 자리를 줌','명상 화면을 세이자쿠로, 알림과 버튼을 숨기고 천천히 숨 쉬는 원 하나만 보여 줘',Z(M(P(0,0,200,144),'background:#fff','background:#dfe7e6')+[['🔔 새 알림 12',8,8,'#e0352b'],['오늘의 미션!',108,14,'#f5a623'],['친구 초대 +50',14,108,'#0071e3'],['▶ 광고',134,104,'#248a3d']].map(x=>B(P(x[1],x[2])+`background:${x[3]};color:#fff;border-radius:7px;padding:4px 8px;font-size:9px;font-weight:700`,x[0])).join('')+M('border-radius:50%;background:#8fb0ad;','left:82px;top:54px;width:36px;height:36px;opacity:.9','left:58px;top:30px;width:84px;height:84px;opacity:.55')+A(P(0,64,200)+'text-align:center;color:#33504d','들이쉬세요')),'고요 일본 한꺼번에 나와서 정신없어','사방에서 말을 걸어 옴','원 하나에만 집중'],
+['디자인 원칙','다츠조쿠 脱俗','Datsuzoku','틀에서 벗어남. 뻔한 규칙을 한 번 깸','사진 갤러리에 다츠조쿠를 적용해, 한 장만 칸을 벗어나 크게 기울여 줘',Z([0,1,2,3,4,5].map(i=>M('border-radius:5px;'+(i==4?'z-index:2;background:#c8452f;':'background:#b9b3a7;'),P(14+(i%3)*59,14+Math.floor(i/3)*59,54,54)+'transform:rotate(0)',i==4?P(56,28,88,96)+'transform:rotate(-9deg);box-shadow:0 10px 22px rgba(0,0,0,.3)':P(14+(i%3)*59,14+Math.floor(i/3)*59,54,54)+'transform:rotate(0)')).join(''),'background:#f1ece2;'),'새로움 일본 너무 뻔해','늘 보던 바둑판','한 장이 틀을 깨서 눈이 멈춤'],
+['디자인 원칙','AXO','Agent Experience Optimization','AI가 대신 써도 막히지 않게 만드는 설계','AXO를 고려해 그림뿐인 버튼마다 “장바구니 담기” 같은 이름을 코드에 넣어 줘',Z(S(P(20,46,44,44,12)+BL+ce(42)+'font-size:20px','🛒')+S(P(136,46,44,44,22)+ST+ce(42)+'font-size:22px','🤖')+M('top:66px;height:2px;left:72px;','width:56px;background:var(--red)','width:56px;background:var(--green)')+B(P(72,40,56)+'text-align:center;color:var(--red);font-weight:700','?')+A(P(72,40,56)+'text-align:center;color:var(--green);font-weight:700','✓')+B(P(98,102,90)+'text-align:right;color:var(--red)','“무슨 버튼이지?”')+A(P(20,102,160)+'text-align:right;color:var(--green)','“장바구니 담기구나”')),'에이전트 AI도 쓰기 편하게','AI가 그림의 뜻을 몰라 멈춤','이름을 읽고 바로 누름'],
+];
+
+/* 한 장면으로 충분한 부품 */
+const MORE=[
+['버튼·선택','버튼','Button','누르면 동작이 실행되는 요소','주요 버튼은 화면에 하나만, 나머지 버튼은 테두리형으로 해 줘',scr(`<div style="padding-top:34px"><div class="btn an" style="--n:press">저장</div><div class="btn" style="margin-top:8px;background:none;color:var(--accent);border:1px solid var(--accent)">취소</div></div>`),'','누르는 거'],
+['버튼·선택','버튼 그룹','Button Group','관련 버튼을 한 줄로 묶음','정렬 버튼 세 개를 버튼 그룹으로 붙여 줘',scr(`<div class="row" style="gap:0;margin-top:48px;border:1px solid var(--line);border-radius:8px;overflow:hidden">${['왼쪽','가운데','오른쪽'].map((t,i)=>`<b class="an" style="--n:press;--w:${i*.3}s;flex:1;text-align:center;padding:7px 0;${i?'border-left:1px solid var(--line)':''}">${t}</b>`).join('')}</div>`),'toolbar 툴바','붙어 있는 버튼들'],
+['버튼·선택','세그먼트 컨트롤','Segmented Control','몇 개 중 하나를 고르는 붙은 스위치','일·주·월 전환을 세그먼트 컨트롤로 만들어 줘',scr(`<div class="box" style="position:relative;margin-top:48px;height:30px"><i class="a an" style="--n:slide;--x:58px;left:3px;top:3px;width:58px;height:24px;border-radius:6px;background:var(--surf);box-shadow:0 1px 3px rgba(0,0,0,.2)"></i><div class="a row" style="inset:0;gap:0">${['일','주','월'].map(t=>`<b style="flex:1;text-align:center;position:relative">${t}</b>`).join('')}</div></div>`),'toggle button group','둘 중 하나 고르는 거'],
+['버튼·선택','체크박스','Checkbox','여러 개를 고를 수 있는 네모 칸','관심 분야는 여러 개 고르도록 체크박스로 해 줘',scr(['공지','이벤트','소식'].map((t,i)=>`<div class="row" style="margin:12px 0 0 40px"><span style="position:relative;width:16px;height:16px;border:1.5px solid var(--sub);border-radius:4px">${i<2?`<b class="a an" style="--n:pop;--w:${i*.3}s;inset:-2px;border-radius:4px;background:var(--accent);color:#fff;text-align:center;line-height:17px">✓</b>`:''}</span>${t}</div>`).join('')),'다중 선택','네모 체크'],
+['버튼·선택','라디오 버튼','Radio Button','여러 항목 중 하나만 고르는 동그라미','배송 방법은 하나만 고르도록 라디오 버튼으로 해 줘',scr(`<div style="position:relative;margin:14px 0 0 40px">${['일반 배송','빠른 배송','직접 수령'].map(t=>`<div class="row" style="height:30px"><i style="width:16px;height:16px;border:1.5px solid var(--sub);border-radius:50%"></i>${t}</div>`).join('')}<i class="a an" style="--n:up;--y:30px;left:4px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--accent)"></i></div>`),'radio group 단일 선택','동그란 선택'],
+['버튼·선택','토글','Toggle','켜고 끄면 바로 적용되는 스위치','알림 설정은 누르는 즉시 적용되는 토글로 해 줘',scr(`<div style="width:64px;height:36px;border-radius:99px;background:var(--fill);margin:44px auto;position:relative"><i class="a an" style="--n:mid;inset:0;border-radius:99px;background:var(--green)"></i><i class="a an" style="--n:slide;--x:28px;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></i></div>`),'switch 스위치 lightswitch','껐다 켜는 거'],
+['버튼·선택','슬라이더','Slider','막대를 밀어 값을 정함','가격 범위는 슬라이더로 조절하게 해 줘',scr(`<div style="position:relative;margin:58px 10px 0"><i class="l" style="width:100%"></i><i class="a an" style="--n:slide;--x:110px;left:20px;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--accent)"></i></div>`),'range input 범위','밀어서 조절'],
+['버튼·선택','스테퍼','Stepper','− + 로 수량을 하나씩 바꿈','수량은 최소 1개인 스테퍼로 넣어 줘',scr(`<div class="row" style="margin:46px auto;width:130px;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-size:16px"><b>−</b><span style="position:relative"><span ${an('hide')}>1</span><b class="a an" style="--n:mid;left:0">2</b></span><b class="an" style="--n:press;color:var(--accent)">+</b></div>`),'nudger quantity counter 수량','플러스 마이너스'],
+['버튼·선택','별점','Rating','별 개수로 평가를 표시·입력','후기에 5점 만점 별점을 넣고 평균도 숫자로 적어 줘',scr(`<div style="text-align:center;font-size:26px;padding-top:36px;color:var(--fill)">${[0,1,2,3,4].map(i=>`<span style="position:relative">★${i<4?`<span class="a an" style="--n:pop;--w:${i*.12}s;left:0;top:-9px;color:#f5a623">★</span>`:''}</span>`).join('')}</div>`),'rating 평점','별 다섯 개'],
+['버튼·선택','셀렉트','Select','눌러서 목록 중 하나를 고르는 입력칸','학년은 셀렉트로 고르게 하고 기본 문구를 넣어 줘',scr(`<div class="in" style="justify-content:space-between">학년 선택 <span>⌄</span></div><div class="an box" style="--n:show;margin-top:4px;padding:4px 8px">${['1학년','2학년','3학년'].map(t=>`<div style="padding:4px 0">${t}</div>`).join('')}</div>`),'dropdown 드롭다운','눌러서 고르는 칸'],
+['버튼·선택','콤보박스','Combobox','입력하면 후보가 좁혀지는 선택칸','학교 이름은 자동완성되는 콤보박스로 찾게 해 줘',scr(`<div class="in hl"><span ${an('type','display:inline-block;overflow:hidden;--to:26px')}>서울</span></div><div class="an box" style="--n:show;--w:.4s;margin-top:6px;padding:4px 8px"><div style="padding:4px 0"><b>서울</b>중학교</div><div style="padding:4px 0"><b>서울</b>여자중학교</div></div>`),'autocomplete autosuggest 자동완성','치면 추천 나오는 거'],
+['버튼·선택','컬러 피커','Color Picker','색을 고르는 도구','테마 색은 견본이 있는 컬러 피커로 고르게 해 줘',scr(`<div style="height:70px;border-radius:8px;position:relative;background:linear-gradient(transparent,#000),linear-gradient(90deg,#fff,#0071e3)"><i class="a an" style="--n:slide;--x:110px;left:20px;top:18px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 2px #000"></i></div><div class="row" style="margin-top:14px">${['#0071e3','#e0352b','#f5a623','#248a3d'].map(c=>`<i class="dot" style="background:${c}"></i>`).join('')}</div>`),'색상 선택','색 고르는 거'],
+['버튼·선택','날짜 입력','Date Input','연·월·일을 직접 적는 칸','생년월일은 연·월·일로 나뉜 날짜 입력으로 받아 줘',scr(`<div class="row" style="margin-top:46px;justify-content:center">${[['2026','년',26],['12','월',14],['29','일',14]].map((a,i)=>`<div class="in"><span class="an" style="--n:type;--w:${i*.25}s;--to:${a[2]}px;display:inline-block;overflow:hidden">${a[0]}</span>${a[1]}</div>`).join('')}</div>`),'생일','날짜 적는 칸'],
+['버튼·선택','데이트피커','Datepicker','달력에서 날짜를 고름','예약일은 지난 날짜를 막은 데이트피커로 고르게 해 줘',scr(`<b>12월</b><div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px 0;margin-top:6px;position:relative">${Array.from({length:28},(_,i)=>`<span style="height:18px;position:relative">${i==16?`<b class="a an" style="--n:pop;inset:-1px 3px 1px;border-radius:50%;background:var(--accent);color:#fff;line-height:18px">17</b>`:i+1}</span>`).join('')}</div>`),'calendar datetime 달력','달력에서 고르는 거'],
+['입력·가입','텍스트 입력','Text Input','짧은 글을 한 줄로 입력','이름은 한 줄 텍스트 입력으로, 라벨은 위에 붙여 줘',scr(`<div style="padding-top:34px"><b>이름</b><div class="in hl" style="margin-top:6px"><span ${an('type','display:inline-block;overflow:hidden;--to:40px')}>김하늘</span>|</div></div>`),'인풋','글자 쓰는 칸'],
+['입력·가입','텍스트에어리어','Textarea','여러 줄을 쓰는 넓은 입력칸','소감은 글자 수가 보이는 텍스트에어리어로 받아 줘',scr(`<b>소감</b><div style="border:1px solid var(--line);border-radius:8px;height:78px;margin-top:6px;padding:4px 8px">${[90,75,50].map((w,i)=>`<div class="an" style="--n:type;--to:${w}%;--w:${i*.3}s;overflow:hidden"><i class="l" style="width:150px"></i></div>`).join('')}</div><p style="text-align:right;color:var(--sub)">42/200</p>`),'textbox 여러 줄','길게 쓰는 칸'],
+['입력·가입','라벨','Label','입력칸이 무엇인지 알려 주는 이름','플레이스홀더에 기대지 말고 칸마다 라벨을 달아 줘',scr(`<div style="padding-top:36px"><b class="an" style="--n:show;display:block;color:var(--accent)">이메일</b><div class="in" style="margin-top:6px">hello@school.kr</div></div>`),'form label','칸 위 글씨'],
+['입력·가입','필드셋','Fieldset','관련 입력칸을 제목과 함께 묶음','보호자 정보 칸들을 필드셋으로 묶고 제목을 달아 줘',scr(`<div style="position:relative;margin-top:14px;padding:16px 10px 10px"><i class="a an" style="--n:mid;inset:0;border:1.5px solid var(--accent);border-radius:10px"></i><b class="a" style="top:-8px;left:12px;background:var(--surf);padding:0 6px">보호자 정보</b><div class="in">이름</div><div class="in" style="margin-top:8px">연락처</div></div>`),'묶음','입력칸 묶은 테두리'],
+['입력·가입','폼','Form','입력칸과 제출 버튼의 묶음','신청 폼은 한 열로 배치하고 제출 버튼을 맨 아래에 둬 줘',scr(`${['이름','연락처'].map((t,i)=>`<div class="in an" style="--n:show;--w:${i*.2}s;margin-bottom:8px">${t}</div>`).join('')}<div class="in an" style="--n:show;--w:.4s;height:32px">내용</div><div class="btn an" style="--n:press;--w:.6s;margin-top:8px">제출</div>`),'양식 신청서','적어서 내는 화면'],
+['입력·가입','파일 업로드','File Upload','끌어 놓거나 골라서 파일을 올림','과제 제출은 끌어 놓을 수 있는 파일 업로드로 만들어 줘',scr(`<div style="height:124px;border:1.5px dashed var(--accent);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div class="an" style="--n:up;--y:14px;width:28px;height:34px;border-radius:5px;background:var(--accent)"></div><span style="padding-top:10px">여기에 놓기</span></div>`),'file input dropzone 드롭존','파일 끌어다 놓는 칸'],
+['입력·가입','리치 텍스트 에디터','Rich Text Editor','굵게·목록 등 서식을 넣는 편집기','공지 작성란은 굵게와 목록만 있는 리치 텍스트 에디터로 해 줘',scr(`<div class="row box" style="padding:4px 10px;gap:14px"><b class="an" style="--n:press;color:var(--accent)">B</b><i style="font-family:serif">I</i><u>U</u><span>☰</span></div><p style="margin-top:14px;font-size:13px">내일은 <span style="position:relative">체육대회<b class="a an" style="--n:mid;left:0;top:0;background:var(--surf);white-space:nowrap">체육대회</b></span>입니다</p>`),'RTE wysiwyg 위지윅','글 꾸미는 칸'],
+['이동','헤더','Header','모든 페이지 위에 놓이는 로고·메뉴 영역','헤더에 로고, 메뉴 3개, 로그인만 남겨 줘',scr(`<div class="a row an" style="--n:show;left:0;right:0;top:0;height:32px;padding:0 10px;border-bottom:1px solid var(--line)"><b style="flex:1;color:var(--accent)">Logo</b>소개 수업 문의</div><div style="padding-top:34px">${lines(90,70,85,60)}</div>`),'상단','사이트 맨 위'],
+['이동','푸터','Footer','페이지 맨 아래의 연락처·약관 영역','푸터에는 연락처와 약관 링크만 간단히 넣어 줘',scr(`${lines(90,70,85,60)}<div class="a an" style="--n:show;left:0;right:0;bottom:0;height:46px;background:var(--ink);color:var(--bg);padding:8px 10px"><b>Logo</b><br>약관 · 개인정보 · 문의</div>`),'하단','사이트 맨 아래'],
+['이동','내비게이션','Navigation','사이트의 주요 화면으로 가는 메뉴','왼쪽에 내비게이션을 두고 현재 위치를 강조해 줘',scr(`<div class="a box" style="left:8px;top:8px;bottom:8px;width:70px;border-radius:8px"><i class="a an" style="--n:up;--y:52px;left:5px;right:5px;top:8px;height:22px;border-radius:6px;background:var(--accent);opacity:.3"></i>${['홈','수업','자료','설정'].map((t,i)=>`<span class="a" style="left:12px;top:${11+i*26}px">${t}</span>`).join('')}</div><div style="margin-left:80px">${lines(90,70,85,60)}</div>`),'nav menu 메뉴 사이드바','옆에 있는 메뉴'],
+['이동','브레드크럼','Breadcrumbs','현재 위치까지의 경로 표시','상세 화면 위에 브레드크럼으로 상위 경로를 보여 줘',scr(`<div class="row" style="margin-top:10px;gap:6px">${['홈','›','자료','›','도덕'].map((t,i)=>`<b class="an" style="--n:show;--w:${i*.12}s;${i==4?'color:var(--accent)':'font-weight:400'}">${t}</b>`).join('')}</div>${lines(60,90,80,70)}`),'breadcrumb trail 경로','홈 > 자료 > 이런 거'],
+['이동','페이지네이션','Pagination','긴 목록을 쪽으로 나눠 이동','목록은 20개씩 끊고 아래에 페이지네이션을 넣어 줘',scr(`${lines(90,80,90,70,85)}<div class="a" style="left:32px;bottom:12px;height:24px;width:136px"><i class="a an" style="--n:slide;--x:56px;left:28px;top:0;width:24px;height:24px;border-radius:7px;background:var(--accent);opacity:.3"></i>${['‹','1','2','3','›'].map((t,i)=>`<b class="a" style="left:${i*28}px;width:24px;text-align:center;line-height:24px">${t}</b>`).join('')}</div>`),'쪽 번호 페이징','아래 1 2 3'],
+['이동','탭','Tabs','같은 자리에서 내용을 바꿔 봄','상품 설명과 후기를 탭으로 나눠 줘',scr(`<div style="position:relative;height:26px;border-bottom:1px solid var(--line)"><b class="a" style="left:22px">설명</b><b class="a" style="left:82px">후기</b><b class="a" style="left:142px">문의</b><i class="a an" style="--n:slide;--x:60px;left:12px;bottom:-1px;width:42px;height:2px;background:var(--accent)"></i></div><div ${an('hide')}>${lines(90,70,80,50)}</div>`),'tabbed interface','위에서 누르면 내용 바뀌는 거'],
+['이동','링크','Link','다른 곳으로 이동시키는 글자','이동은 링크로, 실행은 버튼으로 구분해 줘',scr(`<p style="margin-top:50px;font-size:13px;text-align:center">자세한 내용은 <span style="position:relative;color:var(--accent)">안내문<i class="a an" style="--n:grow;left:0;bottom:-1px;height:1.5px;background:var(--accent)"></i></span> 참고</p>`),'anchor hyperlink 하이퍼링크','파란 밑줄 글자'],
+['이동','스킵 링크','Skip Link','키보드 사용자가 메뉴를 건너뛰는 링크','Tab을 누르면 나타나는 본문 바로가기 스킵 링크를 넣어 줘',scr(`<div class="row box" style="padding:6px;justify-content:space-around;margin-top:28px">메뉴 메뉴 메뉴 메뉴</div>${lines(90,70,80)}<b class="a tip an" style="--n:show;left:10px;top:8px">본문 바로가기</b>`),'접근성 키보드','메뉴 건너뛰기'],
+['이동','단계 표시','Progress Indicator','여러 단계 중 어디인지 알려 줌','신청 과정을 3단계 표시로 보여 주고 현재 단계를 강조해 줘',scr(`<div style="position:relative;margin:50px 14px 0;height:24px"><i class="a l" style="left:0;right:0;top:3px"></i><i class="a an" style="--n:grow;left:0;top:9px;height:6px;border-radius:3px;background:var(--accent)"></i><div class="a row" style="inset:0;justify-content:space-between">${[1,2,3].map(i=>`<b class="dot" style="background:var(--surf);border:2px solid var(--accent);text-align:center;line-height:18px">${i}</b>`).join('')}</div></div>`),'progress tracker steps timeline meter 스텝','1-2-3 단계'],
+['이동','트리 뷰','Tree View','폴더처럼 층층이 펼치는 목록','자료실 폴더를 접고 펼치는 트리 뷰로 보여 줘',scr(`<div style="line-height:2.1">▾ 1학기<div class="an" style="--n:show;padding-left:16px">▾ 도덕</div><div class="an" style="--n:show;--w:.2s;padding-left:34px">수업안.pdf</div><div class="an" style="--n:show;--w:.4s;padding-left:34px">활동지.hwpx</div>▸ 2학기</div>`),'폴더 구조','폴더처럼 접히는 거'],
+['펼침·겹침','아코디언','Accordion','제목을 누르면 내용이 펼쳐짐','자주 묻는 질문을 아코디언으로 접어 줘',scr(`<div class="row" style="justify-content:space-between;padding:6px 0"><b>환불은 어떻게 하나요?</b>⌄</div><div class="an" style="--n:unfold;overflow:hidden">${lines(95,85,60)}</div><div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><b>배송은 언제 오나요?</b>⌄</div>`),'collapse disclosure details expander 접기 펼치기','누르면 펼쳐지는 거'],
+['펼침·겹침','모달','Modal','화면을 가리고 응답을 받는 창','삭제 전에 모달로 한 번 더 확인받아 줘',scr(`${lines(90,70,85,60,80,70)}<i class="a an" style="--n:mid;inset:0;background:rgba(0,0,0,.4)"></i><div class="a an" style="--n:mid;left:24px;right:24px;top:32px;border-radius:12px;background:var(--surf);padding:12px;text-align:center"><b>삭제할까요?</b><div class="btn" style="margin-top:10px">삭제</div></div>`),'dialog popup 다이얼로그 팝업','가운데 뜨는 창'],
+['펼침·겹침','드로어','Drawer','화면 가장자리에서 밀려 나오는 판','필터는 아래에서 올라오는 드로어에 넣어 줘',scr(`${lines(90,70,85,60)}<i class="a an" style="--n:mid;inset:0;background:rgba(0,0,0,.3)"></i><div class="a an" style="--n:up;--y:-84px;left:0;right:0;bottom:-84px;height:84px;border-radius:14px 14px 0 0;background:var(--surf);padding:8px 14px"><i class="l" style="width:36px;margin:0 auto 10px;height:4px"></i>${lines(80,60,70)}</div>`),'tray flyout sheet 바텀시트 서랍','옆이나 밑에서 나오는 거'],
+['펼침·겹침','팝오버','Popover','누른 곳 옆에 붙어 뜨는 작은 판','프로필을 누르면 요약이 팝오버로 뜨게 해 줘',scr(`<i class="dot a" style="left:88px;top:12px;background:var(--accent)"></i><div class="a an" style="--n:mid;left:36px;right:36px;top:44px;padding:8px 12px;border-radius:10px;background:var(--surf);box-shadow:0 3px 14px rgba(0,0,0,.25)"><b>김하늘</b>${lines(90,60)}</div>`),'말풍선 판','누르면 옆에 뜨는 판'],
+['펼침·겹침','드롭다운 메뉴','Dropdown Menu','버튼 아래로 펼쳐지는 동작 목록','수정·복제·삭제는 더보기 드롭다운 메뉴에 모아 줘',scr(`<b class="a an" style="--n:press;right:14px;top:6px;font-size:18px">⋯</b><div class="a an" style="--n:show;right:12px;top:34px;width:92px;padding:4px 12px;border-radius:10px;background:var(--surf);box-shadow:0 3px 14px rgba(0,0,0,.25)">${['수정','복제','삭제'].map(t=>`<div style="padding:5px 0;${t=='삭제'?'color:var(--red)':''}">${t}</div>`).join('')}</div>`),'select menu 더보기','점 세 개 누르면 나오는 거'],
+['콘텐츠','히어로','Hero','첫 화면을 채우는 큰 제목과 버튼','첫 화면은 제목 한 줄과 버튼 하나인 히어로로 만들어 줘',scr(`<div class="a" style="inset:0;background:var(--accent);opacity:.12"></div><div style="text-align:center;padding-top:26px;position:relative"><b class="an" style="--n:show;display:block;font-size:18px">수업이 쉬워집니다</b><div class="an" style="--n:show;--w:.25s;margin-top:12px;display:inline-block"><span class="btn">시작하기</span></div></div>`),'jumbotron banner 메인 배너','첫 화면 큰 글씨'],
+['콘텐츠','헤딩','Heading','내용의 제목. 단계(h1~h3)로 구조를 만듦','헤딩은 h1 하나, 그 아래 h2·h3 순서를 지켜 줘',scr(`<b class="an" style="--n:show;display:block;font-size:22px">큰 제목</b><b class="an" style="--n:show;--w:.2s;display:block;font-size:16px;margin:8px 0">중간 제목</b><b class="an" style="--n:show;--w:.4s;display:block;font-size:12px">작은 제목</b>${lines(90,70)}`),'제목 h1 h2','제목 글씨'],
+['콘텐츠','리스트','List','같은 성격의 항목을 나열','준비물은 글머리표 리스트로 정리해 줘',scr(`<div style="padding:14px 10px;line-height:2.2;font-size:12px">${['공책','색연필','물통'].map((t,i)=>`<div class="an" style="--n:show;--w:${i*.2}s">• ${t}</div>`).join('')}</div>`),'목록 글머리표','점 찍힌 목록'],
+['콘텐츠','테이블','Table','행과 열로 비교하는 표','성적은 머리글이 고정된 테이블로, 숫자는 오른쪽 정렬해 줘',scr(`<div style="display:grid;grid-template-columns:2fr 1fr 1fr;position:relative"><i class="a an" style="--n:up;--y:50px;left:0;right:0;top:25px;height:25px;background:var(--accent);opacity:.15"></i>${['이름','국어','수학','하늘','92','88','바다','85','95','가람','78','90'].map((t,i)=>`<span style="height:25px;line-height:25px;padding:0 6px;border-bottom:1px solid var(--line);${i<3?'font-weight:700;':''}${i%3?'text-align:right':''}">${t}</span>`).join('')}</div>`),'표 그리드','칸으로 된 표'],
+['콘텐츠','아이콘','Icon','뜻을 전하는 작은 그림','아이콘은 선 굵기를 통일하고 옆에 글자를 붙여 줘',scr(`<div class="row" style="height:124px;justify-content:center;gap:22px;color:var(--accent)">${['M4 11L12 4L20 11V20H4Z','M12 5V19M5 12H19','M5 12L10 17L19 7'].map((d,i)=>`<svg class="an" style="--n:pop;--w:${i*.2}s" width="30" height="30" viewBox="0 0 24 24"><path d="${d}"/></svg>`).join('')}</div>`),'그림 문자','작은 그림'],
+['콘텐츠','이미지','Image','내용을 보여 주는 사진·그림','이미지는 16:9 비율로 자르고 대체 텍스트를 넣어 줘',scr(`<div class="an" style="--n:mid;height:104px;border-radius:10px;overflow:hidden;position:relative;background:#bfe0f7"><i class="a" style="right:28px;top:16px;width:22px;height:22px;border-radius:50%;background:#ffd45e"></i><i class="a" style="left:-10px;bottom:-46px;width:110px;height:90px;border-radius:50%;background:#6fae7a"></i><i class="a" style="right:-10px;bottom:-56px;width:130px;height:90px;border-radius:50%;background:#4f9464"></i></div>`),'picture 사진','사진 넣는 거'],
+['콘텐츠','캐러셀','Carousel','옆으로 넘겨 보는 카드 묶음','추천 자료는 다음 카드가 살짝 보이는 캐러셀로 해 줘',scr(`<div class="row an" style="--n:slide;--x:-128px;width:max-content;margin-top:10px">${[1,2,3].map(i=>`<b class="box" style="width:120px;height:80px;background:var(--fill);text-align:center;line-height:80px;font-size:18px">${i}</b>`).join('')}</div><div class="cap">● ○ ○</div>`),'content slider 슬라이드 배너','옆으로 넘기는 거'],
+['콘텐츠','인용문','Quote','다른 사람의 말을 구별해 보여 줌','후기 한 줄을 큰 인용문으로 강조하고 출처를 적어 줘',scr(`<div style="padding:12px 8px"><b class="an" style="--n:pop;display:inline-block;font-size:40px;line-height:.8;color:var(--accent);font-family:serif">“</b><p class="an" style="--n:show;font-size:14px;font-weight:700">질문이 좋은 수업을 만든다</p><p style="color:var(--sub);margin-top:6px">어느 선생님</p></div>`),'pull quote block quote 블록쿼트','따옴표 글'],
+['콘텐츠','비디오','Video','재생 버튼과 진행 막대가 있는 영상','비디오는 자동 재생하지 말고 자막을 켤 수 있게 해 줘',scr(`<div style="height:124px;border-radius:10px;background:#1d1d1f;position:relative;color:#fff"><b class="a an" style="--n:press;left:72px;top:38px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);text-align:center;line-height:36px">▶</b><div class="a" style="left:10px;right:10px;bottom:12px;height:4px;background:rgba(255,255,255,.3)"><i class="an" style="--n:grow;display:block;height:4px;background:#fff"></i></div></div>`),'video player 영상 플레이어','영상 넣는 거'],
+['콘텐츠','파일','File','첨부 파일의 이름·형식·크기 표시','첨부 파일마다 형식, 크기, 내려받기 버튼을 보여 줘',scr(`<div class="row box" style="margin-top:42px;padding:8px"><b style="background:var(--red);color:#fff;border-radius:5px;padding:7px 4px;font-size:9px">PDF</b><div style="flex:1"><b>활동지.pdf</b><br><span style="color:var(--sub)">1.2MB</span></div><b class="an" style="--n:up;--y:6px;color:var(--accent);font-size:16px">↓</b></div>`),'attachment download 첨부','첨부한 거'],
+['콘텐츠','스택','Stack','요소를 일정한 간격으로 쌓는 배치','카드들을 16px 간격의 세로 스택으로 배치해 줘',scr([0,1,2].map(i=>`<div class="an" style="--n:show;--w:${i*.2}s;height:30px;border-radius:7px;background:var(--accent);opacity:.8;margin-bottom:12px"></div>`).join('')),'레이아웃 간격','차곡차곡 쌓기'],
+['콘텐츠','화면 숨김 텍스트','Visually Hidden','눈에는 안 보이고 스크린리더만 읽는 글','아이콘 버튼에 화면 숨김 텍스트로 이름을 넣어 줘',scr(`<div class="row" style="height:124px;justify-content:center;gap:14px"><b class="btn" style="width:40px;height:40px;font-size:18px">✕</b><span class="tip an" style="--n:show">🔊 “닫기 버튼”</span></div>`),'screenreader only sr-only 접근성','안 보이는데 읽히는 글'],
+['상태·피드백','얼럿','Alert','화면 안에 남아 중요한 내용을 알리는 띠','마감 안내는 상단에 고정된 얼럿으로 보여 줘',scr(`<div class="an row" style="--n:show;border-radius:8px;padding:8px;background:rgba(245,166,35,.2)"><b>⚠</b><span>신청 마감이 하루 남았어요</span></div>${lines(90,70,85,60)}`),'notification banner callout message 배너 콜아웃','위에 뜨는 경고 띠'],
+['상태·피드백','스피너','Spinner','끝나는 시점을 모를 때 도는 표시','1초 넘게 걸리는 곳에만 스피너를 보여 줘',scr(`<div style="display:flex;height:124px;align-items:center;justify-content:center;color:var(--accent)"><i class="sp" style="width:36px;height:36px;border-width:4px"></i></div>`),'loader loading 로더','빙글빙글 도는 거'],
+];
+const GROUPS=[
+['누르고 고르기','눌러서 무언가를 하거나 정할 때',{
+  '누르기':'버튼,버튼 그룹,FAB,링크',
+  '여럿 중에 고르기':'칩,세그먼트 컨트롤,체크박스,라디오 버튼,토글,셀렉트,콤보박스',
+  '값 맞추기':'슬라이더,스테퍼,별점,데이트피커,컬러 피커',
+  '펼치고 띄우기':'아코디언,드롭다운 메뉴,팝오버,모달,드로어'}],
+['입력과 가입','글을 받거나 회원을 받을 때',{
+  '적는 칸':'텍스트 입력,텍스트에어리어,서치 바,날짜 입력,파일 업로드,리치 텍스트 에디터',
+  '칸에 이름 붙이고 묶기':'라벨,필드셋,폼',
+  '틀리지 않게 돕기':'인라인 에러,검사 시점,비밀번호 규칙 미리 보기,숫자 키패드,터치 영역',
+  '가입과 로그인':'게스트 모드,간편 로그인 최소화,본인인증 지연,로그인 상태 유지,쉬운 비밀번호 재설정'}],
+['이동','다른 화면으로 가거나 위치를 알려 줄 때',{
+  '화면 위와 아래':'헤더,앱 바,탭 바,푸터',
+  '메뉴':'내비게이션,탭,트리 뷰,스킵 링크',
+  '지금 어디인지':'브레드크럼,페이지네이션,단계 표시',
+  '메뉴의 움직임':'슬라이딩 인디케이터,라벨 리빌,아이콘 모프,글로우 액센트,프레스 피드백,세이프 에어리어 패딩'}],
+['내용','글, 사진, 목록을 보여 줄 때',{
+  '담는 틀':'카드,리스트,리스트 아이템,테이블,캐러셀,스택,디바이더',
+  '글':'히어로,헤딩,인용문,말줄임,화면 숨김 텍스트',
+  '사진과 파일':'이미지,그라데이션 스크림,비디오,아이콘,아바타,파일'}],
+['상태','기다리거나 문제가 생겼을 때',{
+  '기다릴 때':'스피너,프로그레스,스켈레톤,버튼 로딩,이미지 자리 고정,옵티미스틱 UI',
+  '비었거나 막혔을 때':'엠프티 스테이트,에러 스테이트,오프라인 스테이트,디스에이블드',
+  '알려 줄 때':'토스트,얼럿,배지'}],
+['채팅','대화 화면을 만들 때',{
+  '말풍선 정리':'메시지 그룹핑,내 말풍선만 강조색,시간 표시 줄이기',
+  '보냈는지 확인':'읽음 표시는 마지막만,전송 실패 재시도'}],
+['그래프','숫자를 그림으로 보여 줄 때',{
+  '값 읽기':'툴팁,크로스헤어',
+  '골라서 보기':'레전드 토글,브러시 앤 줌,드릴다운',
+  '흐름을 한눈에':'델타 인디케이터,스파크라인'}],
+['디자인 원칙','전체 느낌을 바꾸고 싶을 때',{
+  '크기와 간격':'비주얼 하이어라키,타입 스케일,스페이싱 스케일,그리드 정렬',
+  '모양과 색':'보더 레디어스,명도 대비 4.5:1,어포던스',
+  '덜어 내는 일본 미학':'칸소 簡素,시부이 渋い,시젠 自然,세이자쿠 静寂',
+  '변화를 주는 일본 미학':'후킨세이 不均整,유겐 幽玄,다츠조쿠 脱俗',
+  'AI를 위한 설계':'AXO'}],
+];
+const items=[
+  ...BASE.map(([g,ko,en,desc,p,demo,find,before,after,labs])=>({g,ko,en,desc,p,demo,find,before,after,labs:labs||['적용 전','적용 후']})),
+  ...MORE.map(([g,ko,en,desc,p,demo,find,v])=>({g,ko,en,desc,p,demo,find:find+' '+v})),
+];
+const $=id=>document.getElementById(id),main=$('main'),q=$('q'),d=$('d'),cats=$('cats');
+const mark=(p,ko)=>{const k=[ko,ko.replace(/ [\d.:]+$/,''),ko.split(' ')[0]].find(x=>p.includes(x));return k?p.replace(k,`<mark>${k}</mark>`):p};
+const at=Object.fromEntries(items.map((x,i)=>[x.ko,i]));
+const tile=i=>{const x=items[i];return `<button class="tile" data-i="${i}"><span class="stage" aria-hidden="true">${x.demo}</span><span class="name"><span>${x.ko}<small>${x.en}</small></span>${x.before?`<b class="lab" aria-hidden="true" data-b="${x.labs[0]}" data-a="${x.labs[1]}">${x.labs[1]}</b>`:''}</span></button>`};
+main.innerHTML=GROUPS.map(([g,when,subs],n)=>`<section data-n="${n}"><header><h2>${g}</h2><p>${when}</p></header>${Object.entries(subs).map(([t,l],k)=>`<div class="sub" id="s${n}-${k}"><h3>${t}</h3><div class="grid">${l.split(',').map(ko=>tile(at[ko])).join('')}</div></div>`).join('')}</section>`).join('')+'<p id="empty" hidden>찾는 용어가 없어요. 다른 말로 찾아보세요.</p>';
+cats.innerHTML=GROUPS.map(([g,,subs],n)=>`<div class="cat"><button data-n="${n}">${g}<small>${Object.values(subs).join().split(',').length}</small></button><div class="subs">${Object.keys(subs).map((t,k)=>`<button data-to="s${n}-${k}">${t}</button>`).join('')}</div></div>`).join('');
+
+/* 한 번에 한 분류만. 찾을 때는 모든 분류에서 */
+let cur=0;
+function show(){
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean),find=words.length>0;let hit=0;
+  main.querySelectorAll('.tile').forEach(t=>{const x=items[t.dataset.i],s=[x.ko,x.en,x.find,x.desc].join(' ').toLowerCase();const ok=words.every(w=>s.includes(w));t.hidden=!ok;hit+=ok});
+  main.querySelectorAll('.sub').forEach(s=>s.hidden=!s.querySelector('.tile:not([hidden])'));
+  main.querySelectorAll('section').forEach(s=>s.hidden=find?!s.querySelector('.tile:not([hidden])'):+s.dataset.n!==cur);
+  cats.querySelectorAll('.cat').forEach((c,n)=>{const on=!find&&n===cur;c.classList.toggle('cur',on);c.firstChild.setAttribute('aria-current',on)});
+  $('empty').hidden=hit>0;
+}
+const go=n=>{cur=n;q.value='';show();scrollTo(0,0);history.replaceState(null,'','#'+(n+1));const b=cats.children[n].firstChild;cats.scrollTo({left:b.offsetLeft-20})};
+q.oninput=()=>{show();scrollTo(0,0)};
+cats.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.to?$(b.dataset.to).scrollIntoView({behavior:calm.matches?'auto':'smooth'}):go(+b.dataset.n)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+cur=Math.min(Math.max(parseInt(location.hash.slice(1))||1,1),GROUPS.length)-1;show();
+{const b=cats.children[cur].firstChild;cats.scrollTo({left:b.offsetLeft-20})}
+main.onclick=e=>{
+  const t=e.target.closest('.tile');if(!t)return;const x=items[t.dataset.i];
+  const fig=(st,l,c)=>`<figure><div class="stage" data-fix="${st}" aria-hidden="true">${x.demo}</div><figcaption><b>${l}</b>${c}</figcaption></figure>`;
+  d.className=x.before?'wide':'';
+  d.innerHTML=`<button id="close" aria-label="닫기">✕</button><div class="on">${x.before?`<div class="pair">${fig('b',x.labs[0],x.before)}${fig('a',x.labs[1],x.after)}</div>`:`<div class="stage" aria-hidden="true">${x.demo}</div>`}</div><div class="info"><h3 id="t">${x.ko} <small>${x.en}</small></h3><p class="desc">${x.desc}</p><p class="p" id="p">${mark(x.p,x.ko)}</p><button id="copy">프롬프트 복사</button></div>`;
+  d.querySelectorAll('[data-fix]').forEach(f=>paint(f,f.dataset.fix));
+  $('close').onclick=()=>d.close();
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(x.p);$('copy').textContent='복사됨'}catch{getSelection().selectAllChildren($('p'));$('copy').textContent='선택됨'}};
+  d.showModal();$('copy').focus({focusVisible:false});d.scrollTop=0;
+};
+d.onclick=e=>{if(e.target===d)d.close()};
+$('motion').onclick=e=>{e.target.textContent=document.body.classList.toggle('motion')?'애니메이션 멈추기':'애니메이션 재생'};
+/* 전↔후 상태 바꾸기: 화면에 보이는 장면만, 2.2초마다 */
+const paint=(root,st)=>root.querySelectorAll('.m').forEach(e=>e.style.cssText=e.dataset.s+';'+e.dataset[st]);
+let st='a';
+setInterval(()=>{if(document.hidden||(calm.matches&&!document.body.classList.contains('motion')))return;st=st==='a'?'b':'a';
+  document.querySelectorAll('.tile.on,dialog[open] .stage:not([data-fix])').forEach(r=>{paint(r,st);const l=r.querySelector('.lab');if(l){l.textContent=l.dataset[st];l.classList.toggle('b',st==='b')}})},2200);
+/* 화면에 보이는 타일만 재생 */
+const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)),{rootMargin:'80px'});
+document.querySelectorAll('.tile').forEach(t=>io.observe(t));
+</script>
+</body>
+</html>
