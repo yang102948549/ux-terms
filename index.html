@@ -48,7 +48,7 @@ dialog[open]{animation:open .25s var(--ease)}
 @keyframes open{from{opacity:0;transform:scale(.96)}}
 dialog .scr{zoom:var(--dz,1.5)}
 dialog.wide{width:min(55rem,calc(100vw - 2rem))}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--stage);padding:3.25rem 1rem 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--stage);padding:3.25rem 1rem 0}
 .pair .stage{padding:4px 8px}
 figcaption{text-align:center;padding:0.625rem 0.5rem 1.25rem;font-size:0.875rem;color:var(--sub)}
 figcaption b{display:block;color:var(--ink)}
@@ -123,7 +123,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2}
 @media(prefers-reduced-motion:reduce){
   body:not(.motion) .stage *{animation-delay:-1.9s!important;animation-play-state:paused!important}
 }
+dialog.tight .info{padding:.75rem 1.1rem 1rem;font-size:.875rem}
+.tight .info h3{font-size:1.25rem}.tight .info .desc{margin:.2rem 0 .5rem}.tight .info .p{font-size:.95rem}.tight #copy{margin-top:.6rem;padding:.45rem 1.1rem}
+.tight .pair{padding-top:2.6rem}.tight figcaption{padding:.3rem .3rem .6rem;font-size:.8rem}
 @media(max-width:560px){.pair{grid-template-columns:1fr;padding-top:1.75rem}figcaption{padding:.5rem .5rem .9rem}.grid{grid-template-columns:1fr 1fr;gap:10px}.grid .stage{padding:8px}.name{padding:.6rem .75rem .75rem;display:block}.name .lab{display:inline-block;margin-top:.4rem}}
+@media(max-width:560px){dialog.tight .pair{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:.5rem;padding-right:.5rem}.tight .pair .stage{padding:4px}}
+@media(max-height:479px) and (min-width:561px){dialog.tight[open]{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;width:calc(100vw - 32px)}}
 </style>
 </head>
 <body>
@@ -372,7 +377,23 @@ d.onclick=e=>{if(e.target===d)d.close()};
 $('motion').onclick=e=>{e.target.textContent=document.body.classList.toggle('motion')?'애니메이션 멈추기':'애니메이션 재생'};
 /* 장면을 타일 폭에 꽉 차게 */
 const fit=()=>{const t=main.querySelector('section:not([hidden]) .sub:not([hidden]) .tile:not([hidden])');if(t){const p=parseFloat(getComputedStyle(t.firstChild).paddingLeft);main.style.setProperty('--z',((t.clientWidth-2*p)/200).toFixed(3))}
-  const g=d.open&&d.querySelector('.stage');if(g){const c=getComputedStyle(g);d.style.setProperty('--dz',Math.min((g.clientWidth-2*parseFloat(c.paddingLeft))/200,innerHeight*(d.className&&innerWidth<=560?.24:.46)/144).toFixed(3))}};
+  if(d.open)fitDialog()};
+/* 상세 창: 스크롤 없이 한 화면에 들어올 때까지 그림을 줄이고, 그래도 넘치면 글자와 여백도 줄인다 */
+const fitDialog=()=>{
+  const wide=d.classList.contains('wide'),rem=parseFloat(getComputedStyle(document.documentElement).fontSize),room=innerHeight-2*rem;
+  for(const tight of [false,true]){
+    d.classList.toggle('tight',tight);d.style.width='';d.style.setProperty('--dz',.4);
+    const g=d.querySelector('.stage'),pad=2*parseFloat(getComputedStyle(g).paddingLeft),full=d.clientWidth;
+    const rows=wide&&getComputedStyle(d.querySelector('.pair')).gridTemplateColumns.split(' ').length===1?2:1,cols=wide&&rows===1?2:1;
+    const max=(g.clientWidth-pad)/200,extra=full-cols*200*max;let z=max;
+    for(let k=0;k<8;k++){
+      d.style.setProperty('--dz',z.toFixed(3));
+      if(innerWidth>560&&!(tight&&innerHeight<480))d.style.width=Math.min(full,Math.max(cols*200*z+extra,(wide?34:26)*rem))+'px';
+      const over=d.scrollHeight-room;if(over<=0)return;
+      z=Math.max(tight?.45:.8,z-(over+2)/(144*rows));
+    }
+  }
+};
 new ResizeObserver(fit).observe(main);addEventListener('resize',fit);fit();
 /* 전↔후 상태 바꾸기: 화면에 보이는 장면만, 2.2초마다 */
 const paint=(root,st)=>root.querySelectorAll('.m').forEach(e=>e.style.cssText=e.dataset.s+';'+e.dataset[st]);
